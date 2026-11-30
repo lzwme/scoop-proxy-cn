@@ -1,0 +1,42 @@
+{
+  "version": "0.10.3",
+  "description": "A fast, beautiful file explorer for Windows that never makes you wait. Built with Rust and GPUI.",
+  "homepage": "https://github.com/Koimsurai/Arke",
+  "license": "AGPL-3.0",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/Koimsurai/Arke/releases/download/v0.10.3/arke-0.10.3.exe#/arke.exe",
+      "hash": "e2a10748fb4884c4f845e4bcaf6b88f0ab66ec588903c853f82a04b2f56ed085"
+    },
+    "arm64": {
+      "url": "https://github.com/Koimsurai/Arke/releases/download/v0.10.3/arke-0.10.3-arm64.exe#/arke.exe",
+      "hash": "d8fad7c173104a63de1ee73b6768d10489647dc611c6f87e9f9679cbaf006e81"
+    }
+  },
+  "bin": "arke.exe",
+  "shortcuts": [
+    [
+      "arke.exe",
+      "Arke"
+    ]
+  ],
+  "checkver": {
+    "github": "https://github.com/Koimsurai/Arke"
+  },
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/Koimsurai/Arke/releases/download/v$version/arke-$version.exe#/arke.exe",
+        "hash": {
+          "url": "https://github.com/Koimsurai/Arke/releases/download/v$version/arke-$version.exe.sha256"
+        }
+      },
+      "arm64": {
+        "url": "https://github.com/Koimsurai/Arke/releases/download/v$version/arke-$version-arm64.exe#/arke.exe",
+        "hash": {
+          "url": "https://github.com/Koimsurai/Arke/releases/download/v$version/arke-$version-arm64.exe.sha256"
+        }
+      }
+    }
+  }
+}
