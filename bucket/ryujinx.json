@@ -1,19 +1,16 @@
 {
-  "version": "1.3.3",
-  "description": "A simple, experimental Nintendo Switch emulator",
-  "homepage": "https://ryujinx.app/",
+  "version": "1.4.0",
+  "description": "Nintendo Switch emulator",
+  "homepage": "https://ryujinx.app",
   "license": {
     "identifier": "MIT",
-    "url": "https://git.ryujinx.app/ryubing/ryujinx/raw/branch/master/LICENSE.txt"
+    "url": "https://git.ryujinx.app/projects/Ryubing/src/branch/master/LICENSE.txt"
   },
-  "notes": [
-    "ATTENTION: Ryujinx requires Nintendo Switch firmware and a prod.keys file to function.",
-    "Learn more at https://git.ryujinx.app/ryubing/ryujinx/wiki/FAQ-&-Troubleshooting"
-  ],
+  "notes": "ATTENTION: Ryujinx requires Nintendo Switch firmware and a prod.keys file to function.",
   "architecture": {
     "64bit": {
-      "url": "https://git.ryujinx.app/ryubing/ryujinx/releases/download/1.3.3/ryujinx-1.3.3-win_x64.zip",
-      "hash": "baa93f48b012eefeca339a78a39844599ccd194c109093f354a4b9d1e03a056e"
+      "url": "https://git.ryujinx.app/projects/Ryubing/releases/download/1.4.0/ryujinx-1.4.0-win_x64.zip",
+      "hash": "47f4c7b3375b5818aaee189141e5f592657abf67f7cec0d84b42cc30104328a3"
     }
   },
   "extract_dir": "publish",
@@ -27,22 +24,21 @@
     "   }",
     "}"
   ],
-  "bin": "Ryujinx.exe",
   "shortcuts": [
     [
       "Ryujinx.exe",
-      "Ryujinx"
+      "Nintendo Switch [nsw][ryujinx]"
     ]
   ],
   "persist": "portable",
   "checkver": {
-    "url": "https://git.ryujinx.app/api/v1/repos/ryubing/ryujinx/releases/latest",
-    "jsonpath": "$.tag_name"
+    "url": "https://git.ryujinx.app/projects/Ryubing/releases",
+    "regex": "ryujinx-(?<version>\\d+\\.\\d+\\.\\d+)-win_x64\\.zip"
   },
   "autoupdate": {
     "architecture": {
       "64bit": {
-        "url": "https://git.ryujinx.app/ryubing/ryujinx/releases/download/$version/ryujinx-$version-win_x64.zip"
+        "url": "https://git.ryujinx.app/projects/Ryubing/releases/download/$version/ryujinx-$version-win_x64.zip"
       }
     }
   }
