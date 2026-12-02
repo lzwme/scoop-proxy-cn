@@ -1,50 +1,44 @@
 {
-  "version": "8.8.7",
-  "description": "飞书",
-  "homepage": "https://www.feishu.cn/",
+  "version": "8.9.13",
+  "homepage": "https://feishu.cn/",
+  "description": "AI 时代先进生产力平台",
   "license": {
-    "identifier": "Freeware"
+    "identifier": "EULA",
+    "url": "https://feishu.cn/en/terms"
   },
+  "notes": "Runtime data are stored in '%APPDATA%\\LarkShell', and are not persisted by Scoop.",
+  "architecture": {
+    "64bit": {
+      "url": "https://sf3-cn.feishucdn.com/obj/ee-appcenter/95fc29cb/Feishu-win32_x64-8.9.13-signed.exe#/dl.7z",
+      "hash": "md5:498b95d429d1d8825b136dc9bd43f878"
+    }
+  },
+  "extract_to": "app",
   "shortcuts": [
     [
-      "Feishu.exe",
+      "app/Feishu.exe",
       "飞书"
     ]
   ],
-  "architecture": {
-    "64bit": {
-      "url": "https://sf3-cn.feishucdn.com/obj/ee-appcenter/540b9346/Feishu-win32_x64-8.8.7-signed.exe#/dl.7z",
-      "hash": "md5:98cf65306253b789abaffb65d6794b95"
-    },
-    "32bit": {
-      "url": "https://sf3-cn.feishucdn.com/obj/ee-appcenter/0a55f632/Feishu-win32_ia32-8.8.7-signed.exe#/dl.7z",
-      "hash": "md5:a0c811a2ff5b36721b044f3a9a75e5be"
-    }
-  },
   "checkver": {
+    "url": "https://feishu.cn/api/downloads",
     "script": [
-      "$url = 'https://www.feishu.cn/api/downloads'",
-      "$dl = cache_path 'feishu' 'unknown' $url",
-      "Invoke-WebRequest $url -OutFile $dl",
-      "$it = (parse_json $dl).versions[0]",
-      "$it.Windows_x64.download_link + '|' + $it.Windows.download_link"
+      "$release = $page | ConvertFrom-Json",
+      "$version = $release.versions.Windows.version_number -replace 'Windows@', ''",
+      "$id_list = @($release.versions.Windows.download_link, $release.versions.Windows_x64.download_link) | ForEach-Object {",
+      "    if ($_ -match '(?<=/)\\w+(?=/Feishu-win32)') { $Matches[0] } ",
+      "}",
+      "Write-Output \"$version, $($id_list -join ', ')\""
     ],
-    "regex": "/(?<xid>[\\d\\w]+)/Feishu-win32_x64.+\\|.+/(?<id>[\\d\\w]+)/Feishu-win32_ia32-([\\d\\.]+)\\-signed\\.exe"
+    "regex": "V([\\d.]+), (?<id32>\\w+), (?<id64>\\w+)"
   },
   "autoupdate": {
     "architecture": {
       "64bit": {
-        "url": "https://sf3-cn.feishucdn.com/obj/ee-appcenter/$matchXid/Feishu-win32_x64-$version-signed.exe#/dl.7z",
+        "url": "https://sf3-cn.feishucdn.com/obj/ee-appcenter/$matchId64/Feishu-win32_x64-$version-signed.exe#/dl.7z",
         "hash": {
-          "url": "https://www.feishu.cn/api/downloads",
-          "jp": "$.versions.Windows_x64.hash"
-        }
-      },
-      "32bit": {
-        "url": "https://sf3-cn.feishucdn.com/obj/ee-appcenter/$matchId/Feishu-win32_ia32-$version-signed.exe#/dl.7z",
-        "hash": {
-          "url": "https://www.feishu.cn/api/downloads",
-          "jp": "$.versions.Windows.hash"
+          "url": "https://feishu.cn/api/downloads",
+          "jsonpath": "$.versions.Windows_x64.hash"
         }
       }
     }
