@@ -1,22 +1,51 @@
 {
-  "version": "1.20.0",
-  "description": "A tool for analyzing and playing go with AI feedback from KataGo",
+  "version": "1.20.1",
+  "description": "Improve your Baduk skills by training with KataGo!",
   "homepage": "https://github.com/sanderland/katrain",
-  "license": "MIT",
-  "notes": [
-    "KaTrain config is stored in C:\\Users\\[USERNAME]\\.katrain",
-    "Kivy config is stored C:\\Users\\[USERNAME]\\.kivy"
-  ],
-  "url": "https://github.com/sanderland/katrain/releases/download/v1.20.0/KaTrain.zip",
-  "hash": "2f74b00790e3c5ef424c19db92f5a94cb95dd109322b7ad052394c9e80d2fb22",
+  "license": "Unknown",
+  "url": "https://github.com/sanderland/katrain/releases/download/v1.20.1/KaTrain.zip",
+  "hash": "cc516d862561d3a69e48897f9d029b18a6e1c4bfbc39cf713f9b2830e2c315c4",
   "extract_dir": "KaTrain",
+  "installer": {
+    "script": [
+      "# handle runtime cache",
+      "if (!(Test-Path $persist_dir)) {",
+      "    New-Item $persist_dir -Type Directory -Force | Out-Null",
+      "}",
+      "$runtimeCache = \"$env:HOMEDRIVE$env:HOMEPATH\\.katrain\"",
+      "$runtimeCachePersist = \"$persist_dir\\appdata\"",
+      "if (Test-Path $runtimeCachePersist) {",
+      "    Remove-Item $runtimeCache -Force -Recurse -ErrorAction SilentlyContinue",
+      "    New-Item -Type Junction -Path $runtimeCache -Target $runtimeCachePersist | Out-Null",
+      "} else {",
+      "    if (Test-Path $runtimeCache) {",
+      "        Move-Item $runtimeCache $runtimeCachePersist -Force",
+      "        New-Item -Type Junction -Path $runtimeCache -Target $runtimeCachePersist | Out-Null",
+      "    }",
+      "}"
+    ]
+  },
+  "uninstaller": {
+    "script": [
+      "$runtimeCache = \"$env:HOMEDRIVE$env:HOMEPATH\\.katrain\"",
+      "$runtimeCachePersist = \"$persist_dir\\appdata\"",
+      "if (!(Test-Path $runtimeCachePersist)) {",
+      "    Move-Item $runtimeCache $runtimeCachePersist -Force",
+      "} else {",
+      "    Remove-Item $runtimeCache -Force -Recurse -ErrorAction SilentlyContinue",
+      "}"
+    ]
+  },
   "shortcuts": [
     [
       "KaTrain.exe",
       "KaTrain"
+    ],
+    [
+      "DebugKaTrain.exe",
+      "DebugKaTrain"
     ]
   ],
-  "persist": "sgfout",
   "checkver": "github",
   "autoupdate": {
     "url": "https://github.com/sanderland/katrain/releases/download/v$version/KaTrain.zip"
