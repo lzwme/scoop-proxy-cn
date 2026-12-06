@@ -1,0 +1,51 @@
+{
+  "version": "0.8.5",
+  "description": "A lightweight desktop music player for YouTube Music",
+  "homepage": "https://meiro.elianiva.com",
+  "license": "GPL-3.0-only",
+  "url": "https://gh-proxy.org/https://github.com/elianiva/meiro/releases/download/desktop-v0.8.5/Meiro-0.8.5-windows-amd64-portable.zip",
+  "hash": "57c639fb33c50a9c624e4742c313f6038c95acce16b604e3613532c31f910aa4",
+  "extract_dir": "Meiro",
+  "bin": "Meiro.exe",
+  "shortcuts": [
+    [
+      "Meiro.exe",
+      "Meiro"
+    ]
+  ],
+  "persist_external": [
+    [
+      "$env:AppData\\Meiro",
+      "data",
+      "directory"
+    ],
+    [
+      "$env:LocalAppData\\Meiro",
+      "cache",
+      "directory"
+    ]
+  ],
+  "post_install": [
+    "$helper = (Resolve-Path \"$bucketsdir/*/scripts/persist-external.ps1\" -ErrorAction SilentlyContinue | Select-Object -First 1).Path",
+    "if (!$helper) { throw 'persist_external: persist-external.ps1 not found under scripts/ in any bucket' }",
+    ". $helper",
+    "Invoke-PersistExternalInstall"
+  ],
+  "pre_uninstall": [
+    "$helper = (Resolve-Path \"$bucketsdir/*/scripts/persist-external.ps1\" -ErrorAction SilentlyContinue | Select-Object -First 1).Path",
+    "if (!$helper) { throw 'persist_external: persist-external.ps1 not found under scripts/ in any bucket' }",
+    ". $helper",
+    "Invoke-PersistExternalUninstall"
+  ],
+  "checkver": {
+    "github": "https://github.com/elianiva/meiro",
+    "regex": "desktop-v([\\d.]+)"
+  },
+  "autoupdate": {
+    "url": "https://gh-proxy.org/https://github.com/elianiva/meiro/releases/download/desktop-v$version/Meiro-$version-windows-amd64-portable.zip",
+    "extract_dir": "Meiro",
+    "hash": {
+      "url": "https://gh-proxy.org/https://github.com/elianiva/meiro/releases/download/desktop-v$version/SHA256SUMS.txt"
+    }
+  }
+}
