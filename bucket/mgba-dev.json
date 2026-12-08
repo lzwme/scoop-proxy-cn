@@ -1,21 +1,21 @@
 {
-  "version": "9211-20261207",
-  "description": "Nintendo Game Boy Advance emulator",
+  "version": "9214-20261207",
+  "description": "A fast, accurate, and portable GBA emulator (development version)",
   "homepage": "https://mgba.io/",
   "license": {
-    "url": "https://github.com/mgba-emu/mgba/blob/master/LICENSE",
-    "identifier": "MPL-2.0"
+    "identifier": "MPL-2.0",
+    "url": "https://github.com/mgba-emu/mgba/blob/master/LICENSE"
   },
   "architecture": {
-    "64bit": {
-      "url": "https://s3.amazonaws.com/mgba/build/mGBA-build-2026-12-07-win64-9211-92af937cb15040cae389c29ccb520ffb04878877.7z",
-      "hash": "9bd3f3d9953c8290efa3288846814b60bded383a82700dbdd8d2542477727eb6",
-      "extract_dir": "mGBA-build-2026-12-07-win64-9211-92af937cb15040cae389c29ccb520ffb04878877"
-    },
     "32bit": {
-      "url": "https://s3.amazonaws.com/mgba/build/mGBA-build-2026-12-07-win32-9211-92af937cb15040cae389c29ccb520ffb04878877.7z",
-      "hash": "8687f18726a4e8a0d69e3643b5d1bc650b85940e6e1a0c2d856d8edab10bfd62",
-      "extract_dir": "mGBA-build-2026-12-07-win32-9211-92af937cb15040cae389c29ccb520ffb04878877"
+      "url": "https://s3.amazonaws.com/mgba/build/mGBA-build-2026-12-07-win32-9214-c0cc8c24d12c43e1a5b36ff1aee52de10ba0dcc0.7z",
+      "hash": "afbb1cc6eb7532277967485c5e7bfca2b728006269a1341fafcc2c06809b409f",
+      "extract_dir": "mGBA-build-2026-12-07-win32-9214-c0cc8c24d12c43e1a5b36ff1aee52de10ba0dcc0"
+    },
+    "64bit": {
+      "url": "https://s3.amazonaws.com/mgba/build/mGBA-build-2026-12-07-win64-9214-c0cc8c24d12c43e1a5b36ff1aee52de10ba0dcc0.7z",
+      "hash": "e3b8be8258871f1b625a2229e581f5f6cce32789a4d8f5b881b599f13e943076",
+      "extract_dir": "mGBA-build-2026-12-07-win64-9214-c0cc8c24d12c43e1a5b36ff1aee52de10ba0dcc0"
     }
   },
   "pre_install": [
@@ -24,6 +24,16 @@
     "}",
     "if (!(Test-Path \"$persist_dir\\config.ini\")) {",
     "   New-Item \"$dir\\config.ini\" -Type File | Out-Null",
+    "   Set-Content \"$dir\\config.ini\" '[ports.qt]'",
+    "   Add-Content \"$dir\\config.ini\" 'savestatePath=savestate'",
+    "   Add-Content \"$dir\\config.ini\" 'patchPath=patch'",
+    "   Add-Content \"$dir\\config.ini\" 'screenshotPath=screenshot'",
+    "   Add-Content \"$dir\\config.ini\" 'cheatsPath=cheats'",
+    "   Add-Content \"$dir\\config.ini\" 'savegamePath=savegame'",
+    "   Add-Content \"$dir\\config.ini\" 'gba.bios=bios/gba_bios.bin'",
+    "   Add-Content \"$dir\\config.ini\" 'gb.bios=bios/gb_bios.bin'",
+    "   Add-Content \"$dir\\config.ini\" 'gbc.bios=bios/gbc_bios.bin'",
+    "   Add-Content \"$dir\\config.ini\" 'sgb.bios=bios/sgb_bios.bin'",
     "}"
   ],
   "bin": [
@@ -43,6 +53,7 @@
     ]
   ],
   "persist": [
+    "bios",
     "cheats",
     "patch",
     "savegame",
@@ -60,13 +71,13 @@
   },
   "autoupdate": {
     "architecture": {
-      "64bit": {
-        "url": "https://s3.amazonaws.com/mgba/build/mGBA-build-$matchYear-$matchMonth-$matchDay-win64-$matchVer-$matchGit.7z",
-        "extract_dir": "mGBA-build-$matchYear-$matchMonth-$matchDay-win64-$matchVer-$matchGit"
-      },
       "32bit": {
         "url": "https://s3.amazonaws.com/mgba/build/mGBA-build-$matchYear-$matchMonth-$matchDay-win32-$matchVer-$matchGit.7z",
         "extract_dir": "mGBA-build-$matchYear-$matchMonth-$matchDay-win32-$matchVer-$matchGit"
+      },
+      "64bit": {
+        "url": "https://s3.amazonaws.com/mgba/build/mGBA-build-$matchYear-$matchMonth-$matchDay-win64-$matchVer-$matchGit.7z",
+        "extract_dir": "mGBA-build-$matchYear-$matchMonth-$matchDay-win64-$matchVer-$matchGit"
       }
     }
   }
