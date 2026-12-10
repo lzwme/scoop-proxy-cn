@@ -1,10 +1,13 @@
 {
-  "version": "2.38.20",
+  "version": "2.39.20",
   "description": "LLM client by douyin",
   "homepage": "https://doubao.com",
-  "license": "freeware",
-  "url": "https://lf-flow-web-cdn.doubao.com/obj/flow-doubao/doubao_pc/2.38.20/Doubao_installer_2.38.20.exe#/dl.7z",
-  "hash": "0864433c2c700d4c8aeab36a1880736559aa949f6d7af67d8b76263f214be724",
+  "license": "Proprietary",
+  "url": "https://lf-flow-web-cdn.doubao.com/obj/flow-doubao/doubao_pc/2.39.20/Doubao_installer_2.39.20.exe",
+  "hash": "782f3e3121f1f30127339ef39838f84254031766a078cc36a6d67eba49945b6d",
+  "installer": {
+    "script": "Expand-7zipArchive -Path \"$dir\\Doubao_installer_$version.exe\" -DestinationPath \"$dir\" -Removal"
+  },
   "shortcuts": [
     [
       "Doubao.exe",
@@ -12,19 +15,10 @@
     ]
   ],
   "checkver": {
-    "script": [
-      ". \"$pwd\\bin\\utils.ps1\"",
-      "$dl_info = get_installer_info 'ByteDance/Doubao'",
-      "\"ver:$($dl_info.PackageVersion);\"",
-      "\"x64:$($dl_info.x64_exe.InstallerUrl);\""
-    ],
-    "regex": "ver:(?<version>.+?); x64:(?<x64>.+?);"
+    "url": "https://www.doubao.com/samantha/desktop/get_latest_version?platform=windows&app_version=1.0.0",
+    "regex": "\"newest_version\":\"([\\d.]+)\""
   },
   "autoupdate": {
-    "url": "$matchX64#/dl.7z",
-    "hash": {
-      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/microsoft/winget-pkgs/master/manifests/b/ByteDance/Doubao/$version/ByteDance.Doubao.installer.yaml",
-      "regex": "Architecture: x64[\\s\\S]+?InstallerSha256:\\s?(.+)"
-    }
+    "url": "https://lf-flow-web-cdn.doubao.com/obj/flow-doubao/doubao_pc/$version/Doubao_installer_$version.exe"
   }
 }
