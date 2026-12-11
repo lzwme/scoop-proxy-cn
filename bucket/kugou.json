@@ -1,24 +1,34 @@
 {
-  "version": "nightly",
-  "description": "Hello, KuGou!",
+  "version": "20.1.71.28046",
+  "description": "酷狗音乐 Windows 电脑版",
   "homepage": "https://www.kugou.com/",
   "license": {
-    "identifier": "Unknown"
+    "identifier": "Proprietary",
+    "url": "https://www.kugou.com/about/protocol.html"
   },
-  "url": "http://download.kugou.com/download/kugou_pc#/dl.7z",
+  "notes": "未启用 Scoop 持久化。酷狗配置仍存放在 %APPDATA%\\KuGou8，卸载时会保留该目录。",
+  "architecture": {
+    "64bit": {
+      "url": "https://cdn-download.soft.360.cn/softmanager-installation/20261209/72_fbff5a75624b0bcd50afaa5896933d96.exe#/kugou-setup.7z",
+      "hash": "16b8af30e37a38a7592357636e01f68f47a1cf902e58dcf4d41aad14d6c2ca45"
+    }
+  },
+  "extract_to": "_setup",
   "installer": {
     "script": [
-      "Get-ChildItem -Path  \"$dir\\`$PLUGINSDIR\" -Recurse -Exclude KuGou.7z | Remove-Item -Recurse -Force",
-      "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\KuGou.7z\" \"$dir\"",
-      "New-Item -ItemType Junction -Path \"$dir\\$([System.Diagnostics.FileVersionInfo]::GetVersionInfo(\"$dir\\KuGou.exe\").FileVersion)\" -Target \"$dir\"",
-      "Remove-Item -Recurse -Force \"$dir\\`$PLUGINSDIR\""
-    ],
-    "keep": false
+      "$setupDir = Join-Path $dir '_setup'",
+      "$payloadDir = Join-Path $setupDir '$PLUGINSDIR'",
+      "$programDir = Join-Path $dir $manifest.version",
+      "Expand-7zipArchive -Path (Join-Path $payloadDir 'KuGou.7z') -DestinationPath $programDir",
+      "Copy-Item -LiteralPath (Join-Path $programDir 'KuGou.exe') -Destination (Join-Path $dir 'KuGou.exe') -Force -ErrorAction Stop",
+      "Expand-7zipArchive -Path (Join-Path $payloadDir 'AppData.7z') -DestinationPath (Join-Path $env:APPDATA 'KuGou8') -Overwrite Skip",
+      "Remove-Item -LiteralPath $setupDir -Recurse -Force -ErrorAction Stop"
+    ]
   },
   "shortcuts": [
     [
       "KuGou.exe",
-      "KuGou"
+      "酷狗音乐"
     ]
   ]
 }
