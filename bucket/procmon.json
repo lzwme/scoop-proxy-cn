@@ -1,58 +1,32 @@
 {
-  "version": "4.21",
-  "description": "Monitor file system, Registry, process, thread and DLL activity in real-time.",
-  "homepage": "https://learn.microsoft.com/sysinternals/downloads/procmon",
+  "version": "v4.21",
+  "description": "Process Monitor",
+  "homepage": "https://docs.microsoft.com/en-us/sysinternals/downloads/procmon",
   "license": {
-    "identifier": "Freeware",
-    "url": "https://learn.microsoft.com/sysinternals/license-terms"
+    "identifier": "Freeware"
   },
   "url": "https://download.sysinternals.com/files/ProcessMonitor.zip",
   "hash": "f4156a80f127f65d40decdcedc7c50720f7bdbc9f81dce34e3a2f8d9737b561f",
   "architecture": {
     "64bit": {
-      "bin": [
-        [
-          "Procmon64.exe",
-          "Procmon"
-        ]
-      ],
       "shortcuts": [
         [
           "Procmon64.exe",
-          "SysInternals/Process Monitor",
-          "/accepteula"
+          "Procmon"
         ]
       ]
     },
     "32bit": {
-      "bin": "Procmon.exe",
       "shortcuts": [
         [
           "Procmon.exe",
-          "SysInternals/Process Monitor",
-          "/accepteula"
-        ]
-      ]
-    },
-    "arm64": {
-      "bin": [
-        [
-          "Procmon64a.exe",
           "Procmon"
-        ]
-      ],
-      "shortcuts": [
-        [
-          "Procmon64a.exe",
-          "SysInternals/Process Monitor",
-          "/accepteula"
         ]
       ]
     }
   },
   "checkver": {
-    "url": "https://gh-proxy.org/https://raw.githubusercontent.com/MicrosoftDocs/sysinternals/main/sysinternals/downloads/procmon.md",
-    "regex": "#.*?v([\\d.]+)"
+    "regex": "Process Monitor (v[\\d\\.]+)"
   },
   "autoupdate": {
     "url": "https://download.sysinternals.com/files/ProcessMonitor.zip"
