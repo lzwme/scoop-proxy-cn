@@ -1,6 +1,6 @@
 {
-  "version": "20261212.0",
-  "description": "Microsoft Xbox 360 emulator",
+  "version": "20261213.1",
+  "description": "Xbox 360 Emulator Research Project (xenia-canary fork)",
   "homepage": "https://github.com/has207/xenia-edge/",
   "license": {
     "identifier": "BSD-3-Clause",
@@ -11,8 +11,8 @@
   },
   "architecture": {
     "64bit": {
-      "url": "https://gh-proxy.org/https://github.com/has207/xenia-edge/releases/download/20261212.0/xenia_edge_20261212.0_linux.AppImage",
-      "hash": "46b655f9e4f259a216db637539aaacbc3d8d2886a9d69dcdbe7e0417903224cb"
+      "url": "https://gh-proxy.org/https://github.com/has207/xenia-edge/releases/download/20261213.1/xenia_edge_20261213.1_windows.zip",
+      "hash": "fcd1e823cab42fb2440cd3d637f3152f970276fde67092cc666f138811cdbd8c"
     }
   },
   "pre_install": [
@@ -28,25 +28,28 @@
     "}"
   ],
   "post_install": "New-Item \"$dir\\portable.txt\" -ItemType File | Out-Null",
+  "bin": "xenia_edge.exe",
   "shortcuts": [
     [
       "xenia_edge.exe",
-      "Microsoft Xbox 360 [x360][xenia] (edge)"
+      "Xenia Edge"
     ]
   ],
   "persist": [
     "cache",
     "cache_host",
+    "compatibility",
     "config",
     "content",
     "library",
     "patches",
+    "plugins",
     "screenshots",
+    "system",
+    "xefu",
     "xenia-edge.config.toml"
   ],
-  "checkver": {
-    "github": "https://github.com/has207/xenia-edge"
-  },
+  "checkver": "github",
   "autoupdate": {
     "architecture": {
       "64bit": {
