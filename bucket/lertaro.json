@@ -1,19 +1,28 @@
 {
-  "version": "5.14.4",
-  "description": "适用于 Windows 的高性能本地文件检索与效率启动工具 | High-performance local file search and productivity launcher for Windows",
-  "homepage": "https://lertaro.github.io",
-  "license": "MIT",
+  "version": "5.14.7",
+  "description": "A modern, high-performance local file search and productivity tool for Windows. A sleek, customizable alternative to Everything and Listary built with C# WPF and NT Services, featuring instant NTFS MFT parsing, real-time USN monitoring, and plugin support.",
+  "homepage": "https://lertaro.github.io/",
+  "license": {
+    "identifier": "MIT license",
+    "url": "https://github.com/Lertaro/Lertaro#MIT-1-ov-file"
+  },
   "architecture": {
     "64bit": {
-      "url": "https://github.com/Lertaro/Lertaro/releases/download/v5.14.4/Lertaro-Portable.zip",
-      "hash": "bfc07828883d0cbb1188f2e9dcab3b086239cd0566151c8e39e7239149153ae0"
+      "url": "https://github.com/Lertaro/Lertaro/releases/download/v5.14.7/Lertaro-Setup.exe",
+      "hash": "389f8cf7a46be985c62a182eefd95f62a81c0b8dcaf787cf7ec9bea87ca66cbe"
     },
     "arm64": {
-      "url": "https://github.com/Lertaro/Lertaro/releases/download/v5.14.4/Lertaro-Portable-arm64.zip",
-      "hash": "d97ff78e22175b0c6a960c9aa01c9a9e280f34f084d8349b4767e16e45f961bf"
+      "url": "https://github.com/Lertaro/Lertaro/releases/download/v5.14.7/Lertaro-Setup-arm64.exe",
+      "hash": "c12c558777cb6cf213b90c8ab8140c5e321298e03f98a6e44a66ceaef53398bc"
     }
   },
   "innosetup": true,
+  "bin": [
+    [
+      "Lertaro.App.exe",
+      "Lertaro"
+    ]
+  ],
   "shortcuts": [
     [
       "Lertaro.App.exe",
@@ -21,15 +30,17 @@
     ]
   ],
   "checkver": {
-    "github": "https://github.com/Lertaro/Lertaro"
+    "github": "https://api.github.com/repos/Lertaro/Lertaro/releases",
+    "jp": "$[0].tag_name",
+    "regex": "v([\\d.]+)"
   },
   "autoupdate": {
     "architecture": {
       "64bit": {
-        "url": "https://github.com/Lertaro/Lertaro/releases/download/v$version/Lertaro-Portable.zip"
+        "url": "https://github.com/Lertaro/Lertaro/releases/download/v$version/Lertaro-Setup.exe"
       },
       "arm64": {
-        "url": "https://github.com/Lertaro/Lertaro/releases/download/v$version/Lertaro-Portable-arm64.zip"
+        "url": "https://github.com/Lertaro/Lertaro/releases/download/v$version/Lertaro-Setup-arm64.exe"
       }
     }
   }
