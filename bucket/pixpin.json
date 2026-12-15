@@ -1,10 +1,14 @@
 {
-  "version": "3.7.4.5",
-  "description": "功能强大使用简单的截图/贴图工具，帮助你提高效率",
+  "version": "3.7.4.8",
   "homepage": "https://pixpin.cn/",
-  "license": "Unknown",
-  "url": "https://down.pixpin.cn/PixPin_win_3.7.4.5.zip",
-  "hash": "88f4a05871f7dc9be469cb0141e41efbbc63bd3bf710e80f5ff318c18494d586",
+  "description": "截图、录屏、OCR - 一款快速灵活的工具",
+  "license": "Freeware",
+  "architecture": {
+    "64bit": {
+      "url": "https://download.pixpin.cn/PixPin_win_3.7.4.8.zip",
+      "hash": "8b7dc241811cc79013dc0802571fc016b8a151c81a90c7990a3cf2696344a67a"
+    }
+  },
   "extract_dir": "PixPin",
   "shortcuts": [
     [
@@ -15,13 +19,18 @@
   "persist": [
     "Config",
     "Data",
-    "History"
+    "History",
+    "OcrModel"
   ],
   "checkver": {
-    "url": "https://pixpin.cn/download/",
-    "regex": "PixPin_win_([\\d.]+)\\.zip"
+    "url": "https://pixpin.cn/download",
+    "regex": "PixPin_win_([\\d\\.]+)\\.zip"
   },
   "autoupdate": {
-    "url": "https://down.pixpin.cn/PixPin_win_$version.zip"
+    "architecture": {
+      "64bit": {
+        "url": "https://download.pixpin.cn/PixPin_win_$version.zip"
+      }
+    }
   }
 }
