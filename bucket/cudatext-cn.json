@@ -1,24 +1,24 @@
 {
-  "version": "1.242.1.2",
+  "version": "1.242.1.5",
   "description": "Cross-platform text and code editor",
   "homepage": "https://sourceforge.net/projects/cudatext",
   "license": "Mozilla Public License 2.0 (MPL 2.0)",
   "architecture": {
     "64bit": {
       "url": [
-        "https://downloads.sourceforge.net/project/cudatext/release/1.242.1.2/cudatext-windows-amd64-1.242.1.2.zip",
+        "https://downloads.sourceforge.net/project/cudatext/release/1.242.1.5/cudatext-windows-amd64-1.242.1.5.zip",
         "https://downloads.sourceforge.net/project/cudatext/addons/translations/translation.zh_CN.zip"
       ],
       "hash": [
-        "sha1:dacf6f1ab645515beea26433db48d1dac331f6cc",
-        "b2a78ad04ae5b6e762be51399c53e89ab88efe8021e98b774e66c7227152630a"
+        "sha1:817df3fc7c2bf4cba8abb736eba5e85e09f637fe",
+        "sha1:cf4f2c87ccdee8491898f556f04f4887b298fc44"
       ]
     }
   },
   "extract_dir": "cudatext",
   "post_install": [
-    "Move-Item \"$dir\\install.inf\" \"$persist_dir\\data\\lang\\install.inf\" -Force",
-    "Move-Item \"$dir\\zh_CN.ini\" \"$persist_dir\\data\\lang\\zh_CN.ini\" -Force",
+    "if (Test-Path \"$dir\\install.inf\") { Move-Item \"$dir\\install.inf\" \"$persist_dir\\data\\lang\\install.inf\" -Force }",
+    "if (Test-Path \"$dir\\lang\\zh_CN.ini\") { Move-Item \"$dir\\lang\\zh_CN.ini\" \"$persist_dir\\data\\lang\\zh_CN.ini\" -Force }",
     "if (Test-Path \"$dir\\py.original\") { Copy-Item \"$dir\\py.original\\*\" \"$dir\\py\" -Force -Recurse}"
   ],
   "bin": "cudatext.exe",
@@ -40,7 +40,10 @@
   "autoupdate": {
     "architecture": {
       "64bit": {
-        "url": "https://downloads.sourceforge.net/project/cudatext/release/$version/cudatext-windows-amd64-$version.zip"
+        "url": [
+          "https://downloads.sourceforge.net/project/cudatext/release/$version/cudatext-windows-amd64-$version.zip",
+          "https://downloads.sourceforge.net/project/cudatext/addons/translations/translation.zh_CN.zip"
+        ]
       }
     }
   }

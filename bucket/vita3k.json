@@ -1,5 +1,5 @@
 {
-  "version": "4659",
+  "version": "4669",
   "description": "Sony PlayStation Vita emulator",
   "homepage": "https://vita3k.org",
   "license": "GPL-2.0-only",
@@ -15,12 +15,12 @@
   },
   "architecture": {
     "64bit": {
-      "url": "https://github.com/Vita3K/Vita3K-builds/releases/download/4659/vita3k-4659-adf14bc47-windows-x86_64.7z",
-      "hash": "aa03df0b1df69a2e70ae84082fc34c0a2baed96df9af08cd311ead1d7e591cff"
+      "url": "https://github.com/Vita3K/Vita3K-builds/releases/download/4669/vita3k-4669-8235d639a-windows-x86_64.7z",
+      "hash": "06d500044edfbbf763702f7c2113c80d799586982031b015495f875916f0d936"
     },
     "arm64": {
-      "url": "https://github.com/Vita3K/Vita3K-builds/releases/download/4600/vita3k-4600-faf76d81-windows-arm64.7z",
-      "hash": "e9658a8faa0539f713612e966ec9dcab5631fed651e1305233f5eb9896d7b5f3"
+      "url": "https://github.com/Vita3K/Vita3K-builds/releases/download/4669/vita3k-4669-8235d639a-windows-arm64.7z",
+      "hash": "755d4444bc09de4d3cde8985fab0e126e370fb6b48606a60520be38ffd5ad510"
     }
   },
   "pre_install": [
@@ -40,17 +40,16 @@
   ],
   "checkver": {
     "url": "https://api.github.com/repos/Vita3K/Vita3K-builds/releases/latest",
-    "jsonpath": "$.tag_name",
-    "regex": "^(?<v0>\\d{4})$",
-    "replace": "${v0}"
+    "jsonpath": "$.assets[?(@.name =~ /vita3k-[\\d]+-[a-f\\d]+-windows-x86_64\\.7z$/)].browser_download_url",
+    "regex": "releases/download/(?<build>\\d+)/vita3k-(?<version>\\d+)-(?<commit>[a-f\\d]+)-windows-x86_64\\.7z"
   },
   "autoupdate": {
     "architecture": {
       "64bit": {
-        "url": "https://github.com/Vita3K/Vita3K-builds/releases/download/$matchBuild/vita3k-$version-windows-x86_64.7z"
+        "url": "https://github.com/Vita3K/Vita3K-builds/releases/download/$matchBuild/vita3k-$version-$matchCommit-windows-x86_64.7z"
       },
       "arm64": {
-        "url": "https://github.com/Vita3K/Vita3K-builds/releases/download/$matchBuild/vita3k-$version-windows-arm64.7z"
+        "url": "https://github.com/Vita3K/Vita3K-builds/releases/download/$matchBuild/vita3k-$version-$matchCommit-windows-arm64.7z"
       }
     }
   }
