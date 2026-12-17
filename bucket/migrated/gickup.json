@@ -1,0 +1,38 @@
+{
+  "version": "0.10.48",
+  "description": "A backup tool for your cloud git repositories",
+  "homepage": "https://github.com/cooperspencer/gickup",
+  "license": "Apache-2.0",
+  "architecture": {
+    "64bit": {
+      "url": "https://gh-proxy.org/https://github.com/cooperspencer/gickup/releases/download/v0.10.48/gickup_0.10.48_windows_amd64.zip",
+      "hash": "0162de5d945570a17be96ee85fc2b1086348b8b56f0b24096be2368d7ff41bfb"
+    },
+    "32bit": {
+      "url": "https://gh-proxy.org/https://github.com/cooperspencer/gickup/releases/download/v0.10.48/gickup_0.10.48_windows_386.zip",
+      "hash": "2d260ba17a0db994f50f42f599bc980978820422db1830660a8ff61242b46511"
+    },
+    "arm64": {
+      "url": "https://gh-proxy.org/https://github.com/cooperspencer/gickup/releases/download/v0.10.48/gickup_0.10.48_windows_arm64.zip",
+      "hash": "bc1a53ffe6d647b8b5c57b32e895b714b2d262b1e69db07a3eff05f16bb6fa98"
+    }
+  },
+  "bin": "gickup.exe",
+  "checkver": "github",
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://gh-proxy.org/https://github.com/cooperspencer/gickup/releases/download/v$version/gickup_$version_windows_amd64.zip"
+      },
+      "32bit": {
+        "url": "https://gh-proxy.org/https://github.com/cooperspencer/gickup/releases/download/v$version/gickup_$version_windows_386.zip"
+      },
+      "arm64": {
+        "url": "https://gh-proxy.org/https://github.com/cooperspencer/gickup/releases/download/v$version/gickup_$version_windows_arm64.zip"
+      }
+    },
+    "hash": {
+      "url": "$baseurl/gickup_$version_checksums.txt"
+    }
+  }
+}
