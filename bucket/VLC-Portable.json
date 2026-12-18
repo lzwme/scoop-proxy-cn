@@ -1,52 +1,34 @@
 {
-  "version": "3.0.24",
-  "description": "A free and open source cross-platform multimedia player and framework that plays most multimedia files as well as DVDs, Audio CDs, VCDs, and various streaming protocols.",
   "homepage": "https://www.videolan.org/",
+  "version": "3.0.24_Rev_3",
   "license": "GPL-2.0-only",
-  "changelog": "https://www.videolan.org/vlc/releases/",
-  "architecture": {
-    "64bit": {
-      "url": "https://download.videolan.org/pub/vlc/3.0.24/win64/vlc-3.0.24-win64.7z",
-      "hash": "1ed59c09152e78aff84663fa76efab26057716576db74332858810e5ef54ae1f"
-    },
-    "32bit": {
-      "url": "https://download.videolan.org/pub/vlc/3.0.24/win32/vlc-3.0.24-win32.7z",
-      "hash": "80b61c03a5c7c4d4b44a79a2db34eda244ad6b09f1e0f44fcf6183f4c10e9966"
-    }
-  },
-  "pre_install": [
-    "if (!(Test-Path \"$persist_dir\\portable\") -and (Test-Path \"$Env:AppData\\vlc\")) {",
-    "    Write-Host -F yellow \"Copying old '$Env:AppData\\vlc' to '$persist_dir\\portable'\"",
-    "    New-Item \"$dir\\portable\\vlc\" -ItemType 'Directory' -Force | Out-Null",
-    "    Copy-Item \"$Env:AppData\\vlc\\*\" \"$dir\\portable\" -Recurse -Force",
-    "    Move-Item \"$dir\\portable\\vlc-qt-interface.ini\" \"$dir\\portable\\vlc\"",
-    "}"
+  "url": "https://sourceforge.net/projects/portableapps/files/VLC%20Media%20Player%20Portable/VLCPortable_3.0.24_Rev_3.paf.exe#/dl.7z",
+  "hash": "sha1:556b87e441ad9af8fa5e682851d4ef37ed2ead13",
+  "bin": [
+    [
+      "VLCPortable.exe",
+      "vlc"
+    ]
   ],
-  "extract_dir": "vlc-3.0.24",
-  "bin": "vlc.exe",
   "shortcuts": [
     [
-      "vlc.exe",
+      "VLCPortable.exe",
       "VLC media player"
     ]
   ],
-  "persist": "portable",
+  "persist": "Data",
+  "post_install": [
+    "Remove-Item -LiteralPath \"$dir\\`$PLUGINSDIR\" -Force -Recurse",
+    "if(!(test-path \"$dir\\VLCPortable.ini\")) {",
+    "   Copy-Item \"$dir\\Other\\Source\\AppNamePortable.ini\" \"$dir\\VLCPortable.ini\"",
+    "   (Get-Content \"$dir\\VLCPortable.ini\").replace('DisableSplashScreen=false', 'DisableSplashScreen=true') | Set-Content \"$dir\\VLCPortable.ini\"",
+    "}"
+  ],
   "checkver": {
-    "url": "https://www.videolan.org/vlc/download-windows.html",
-    "regex": "downloadVersion'>\\s*([\\d.]+)</span>"
+    "url": "https://sourceforge.net/projects/portableapps/rss?path=/VLC%20Media%20Player%20Portable",
+    "re": "/VLC Media Player Portable/VLCPortable_([\\d.]+(?:_Rev_[\\d.])?).paf.exe]]>"
   },
   "autoupdate": {
-    "architecture": {
-      "64bit": {
-        "url": "https://download.videolan.org/pub/vlc/$version/win64/vlc-$version-win64.7z"
-      },
-      "32bit": {
-        "url": "https://download.videolan.org/pub/vlc/$version/win32/vlc-$version-win32.7z"
-      }
-    },
-    "hash": {
-      "url": "$url.sha256"
-    },
-    "extract_dir": "vlc-$version"
+    "url": "https://sourceforge.net/projects/portableapps/files/VLC%20Media%20Player%20Portable/VLCPortable_$version.paf.exe#/dl.7z"
   }
 }
