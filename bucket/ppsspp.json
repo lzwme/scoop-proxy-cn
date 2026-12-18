@@ -5,8 +5,8 @@
   "license": "GPL-2.0-or-later",
   "architecture": {
     "64bit": {
-      "url": "https://ppsspp.org/files/1_20_4/ppsspp_win.zip",
-      "hash": "a60f04ebdb0b5f1655422bd7f88349a46999b17ad5115d6ddb290c3934bd5163",
+      "url": "https://ppsspp.org/files/2_0_1/ppsspp_win.zip",
+      "hash": "da20dba05d5e354674c6e5275d5c9d5c5bc3a6db24dc91ff091e43fef05a3372",
       "shortcuts": [
         [
           "PPSSPPWindows64.exe",
@@ -15,18 +15,18 @@
       ]
     },
     "32bit": {
-      "url": "https://ppsspp.org/files/1_20_4/ppsspp_win.zip",
-      "hash": "a60f04ebdb0b5f1655422bd7f88349a46999b17ad5115d6ddb290c3934bd5163",
+      "url": "https://ppsspp.org/files/2_0_1/ppsspp_win.zip",
+      "hash": "da20dba05d5e354674c6e5275d5c9d5c5bc3a6db24dc91ff091e43fef05a3372",
       "shortcuts": [
         [
           "PPSSPPWindows.exe",
-          "Sony PlayStation Portable [psp][ppsspp]"
+          "PPSSPP"
         ]
       ]
     },
     "arm64": {
-      "url": "https://ppsspp.org/files/1_20_4/PPSSPPWindowsARM64.zip",
-      "hash": "12886da78f8e5bcc597e1022314fce50280938379b5903b5654db20d96d9b724",
+      "url": "https://ppsspp.org/files/2_0_1/PPSSPPWindowsARM64.zip",
+      "hash": "f3373e3ca440cef68144068a1c2ad1671a6dc537ce3968281041be2f95b5b101",
       "shortcuts": [
         [
           "PPSSPPWindowsARM64.exe",
@@ -42,14 +42,12 @@
     "}"
   ],
   "persist": [
-    "assets",
     "demos",
     "memstick"
   ],
   "checkver": {
-    "url": "https://api.github.com/repos/hrydgard/ppsspp/releases/latest",
-    "jsonpath": "$.tag_name",
-    "regex": "v?([\\d.]+)"
+    "github": "https://github.com/hrydgard/ppsspp",
+    "regex": "v([\\d.]+)"
   },
   "autoupdate": {
     "architecture": {
