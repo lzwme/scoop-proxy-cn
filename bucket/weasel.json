@@ -1,26 +1,32 @@
 {
-  "version": "0.17.4.0",
-  "description": "Rime for Windows",
+  "version": "0.18.0",
   "homepage": "https://rime.im/",
   "license": "GPL-3.0-or-later",
-  "url": "https://github.com/rime/weasel/releases/download/0.17.4/weasel-0.17.4.0-installer.exe#/dl.7z",
-  "hash": "",
-  "installer": {
-    "script": [
-      "& \"$dir\\WeaselSetup.exe\" /i",
-      "& \"$dir\\WeaselDeployer.exe\" /install",
-      "& \"$dir\\WeaselServer.exe\""
-    ]
+  "description": "Rime for Windows",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/rime/weasel/releases/download/0.18.0/weasel-0.18.0.0-installer.exe#/dl.7z",
+      "hash": "f2eebdc008df4516a3392fb581885974a1af4a66aef8609bbdc9f7910b9943a8"
+    }
   },
-  "post_install": "Remove-Item \"$dir\\`$PLUGINSDIR\" -Recurse",
+  "pre_install": [
+    "if(!(Test-Path \"$dir\\Rime\")) {New-Item \"$dir\\Rime\" -ItemType Directory | Out-Null} ",
+    "& \"$dir\\WeaselSetup.exe\" /i",
+    "& \"$dir\\WeaselDeployer.exe\" /install",
+    "& \"$dir\\WeaselServer.exe\""
+  ],
+  "post_install": "Remove-Item \"$dir\\`$PLUGINSDIR\" -Recurse -ErrorAction SilentlyContinue",
   "uninstaller": {
-    "file": "uninstall.exe"
+    "script": "Invoke-ExternalCommand \"$dir/uninstall.exe\" -ArgumentList '/S' -RunAs | Out-Null"
   },
   "checkver": {
-    "url": "https://api.github.com/repos/rime/weasel/releases/latest",
-    "regex": "weasel-([\\d.]+)-installer.exe"
+    "github": "https://github.com/rime/weasel"
   },
   "autoupdate": {
-    "url": "https://github.com/rime/weasel/releases/download/$matchHead/weasel-$version-installer.exe#/dl.7z"
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/rime/weasel/releases/download/$version/weasel-$version.0-installer.exe#/dl.7z"
+      }
+    }
   }
 }
