@@ -1,0 +1,53 @@
+{
+  "version": "2.6.10-304",
+  "description": "Flutter 多端独立影视应用，手机、平板、电脑和电视分别适配",
+  "homepage": "https://github.com/jiaguoliang2022/guoapp",
+  "license": {
+    "identifier": "GPL-3.0 license",
+    "url": "https://github.com/jiaguoliang2022/guoapp#GPL-3.0-1-ov-file"
+  },
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/jiaguoliang2022/guoapp/releases/download/app-v2.6.10-304/guoapp-2.6.10%2B304-windows-x64-setup.exe",
+      "hash": "c69ac9c54440047adc7cfca0fc102f47018892f1bd0a251294f4bef48b7f7713"
+    }
+  },
+  "innosetup": true,
+  "installer": {
+    "script": [
+      "# handle runtime cache",
+      "Import-Module $(Join-Path $(Find-BucketDirectory -Root -Name spc) scripts/AppsUtils.psm1)",
+      "Mount-ExternalRuntimeData -Source \"$persist_dir\\appdata\" -Target \"$env:LOCALAPPDATA\\com.jiaguoliang.candy\"",
+      "Mount-ExternalRuntimeData -Source \"$persist_dir\\userdata\" -Target \"$env:APPDATA\\com.jiaguoliang.candy\"",
+      "Remove-Module -Name AppsUtils"
+    ]
+  },
+  "uninstaller": {
+    "script": [
+      "Import-Module $(Join-Path $(Find-BucketDirectory -Root -Name spc) scripts/AppsUtils.psm1)",
+      "Dismount-ExternalRuntimeData -Target \"$env:LOCALAPPDATA\\com.jiaguoliang.candy\"",
+      "Dismount-ExternalRuntimeData -Target \"$env:APPDATA\\com.jiaguoliang.candy\"",
+      "Remove-Module -Name AppsUtils"
+    ]
+  },
+  "bin": "guoapp.exe",
+  "shortcuts": [
+    [
+      "guoapp.exe",
+      "糖果"
+    ]
+  ],
+  "checkver": {
+    "github": "https://api.github.com/repos/jiaguoliang2022/guoapp/releases/latest",
+    "jp": "$.tag_name",
+    "regex": "app-v([\\d.]+)-([\\d]+)",
+    "replace": "${1}-${2}"
+  },
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/jiaguoliang2022/guoapp/releases/download/app-v$match1-$match2/guoapp-$match1%2B$match2-windows-x64-setup.exe"
+      }
+    }
+  }
+}
