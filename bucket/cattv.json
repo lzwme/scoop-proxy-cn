@@ -1,0 +1,53 @@
+{
+  "version": "1.4.0",
+  "description": "一款面向 Android 手机的轻量视频播放器，支持本地播放与用户自主配置点播、直播源。",
+  "homepage": "https://github.com/cx342662/CatTV",
+  "license": {
+    "identifier": "AGPL-3.0 license",
+    "url": "https://github.com/cx342662/CatTV#AGPL-3.0-1-ov-file"
+  },
+  "architecture": {
+    "64bit": {
+      "url": "https://gh-proxy.org/https://github.com/cx342662/CatTV/releases/download/windows-v1.4.0/CatTV-Windows-1.4.0.msi",
+      "hash": "d511dd6c37adb3eac449ebf69ce76fdce272131126e5ca9c7ca773af85d573bd"
+    }
+  },
+  "extract_dir": "CatTV Desktop",
+  "installer": {
+    "script": [
+      "# handle runtime cache",
+      "Import-Module $(Join-Path $(Find-BucketDirectory -Root -Name spc) scripts/AppsUtils.psm1)",
+      "Mount-ExternalRuntimeData -Source \"$persist_dir\\appdata\" -Target \"$env:LOCALAPPDATA\\CatTV.Windows\"",
+      "Remove-Module -Name AppsUtils"
+    ]
+  },
+  "uninstaller": {
+    "script": [
+      "Import-Module $(Join-Path $(Find-BucketDirectory -Root -Name spc) scripts/AppsUtils.psm1)",
+      "Dismount-ExternalRuntimeData -Target \"$env:LOCALAPPDATA\\CatTV.Windows\"",
+      "Remove-Module -Name AppsUtils"
+    ]
+  },
+  "bin": "CatTV.exe",
+  "shortcuts": [
+    [
+      "CatTV.exe",
+      "CatTV"
+    ]
+  ],
+  "checkver": {
+    "github": "https://api.github.com/repos/cx342662/CatTV/releases",
+    "jp": "$[*].tag_name",
+    "regex": "windows-v([\\d.]+)"
+  },
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://gh-proxy.org/https://github.com/cx342662/CatTV/releases/download/windows-v$version/CatTV-Windows-$version.msi"
+      }
+    },
+    "hash": {
+      "url": "$baseurl/CatTV-Windows-$version-SHA256.txt"
+    }
+  }
+}
