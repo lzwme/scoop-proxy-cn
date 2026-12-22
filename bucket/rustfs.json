@@ -1,0 +1,33 @@
+{
+  "version": "1.1.0",
+  "description": "High-performance, distributed S3-compatible object storage system written in Rust.",
+  "homepage": "https://rustfs.com",
+  "license": "Apache-2.0",
+  "notes": [
+    "Start the server: rustfs server <data-dir> --console-enable",
+    "S3 API listens on :9000, web console on :9001 (default credentials rustfsadmin / rustfsadmin).",
+    "Objects are stored in the volume directory you pass, not inside the Scoop folder."
+  ],
+  "architecture": {
+    "64bit": {
+      "url": "https://gh-proxy.org/https://github.com/rustfs/rustfs/releases/download/1.1.0/rustfs-windows-x86_64-v1.1.0.zip",
+      "hash": "4252b25f06682cd08de9b4a97ed5aed95dad3fa0c8cb0cf46b7f08a7276ac664"
+    }
+  },
+  "bin": "rustfs.exe",
+  "checkver": {
+    "github": "https://github.com/rustfs/rustfs"
+  },
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://gh-proxy.org/https://github.com/rustfs/rustfs/releases/download/$version/rustfs-windows-x86_64-v$version.zip",
+        "hash": {
+          "mode": "extract",
+          "url": "https://github.com/rustfs/rustfs/releases/expanded_assets/$version",
+          "regex": "rustfs-windows-x86_64-v$version\\.zip.*?sha256:$sha256"
+        }
+      }
+    }
+  }
+}
