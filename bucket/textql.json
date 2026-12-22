@@ -1,0 +1,24 @@
+{
+  "version": "2.2.0",
+  "description": "Execute SQL against structured text like CSV or TSV",
+  "homepage": "https://github.com/dinedal/textql",
+  "license": "MIT",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/dinedal/textql/releases/download/v2.2.0/textql_2.2.0_windows_amd64.zip",
+      "hash": "c4f6491005d3057f7582403ded9548033dababc551cb3cc0d2dbb1780573b3d7"
+    }
+  },
+  "bin": "textql.exe",
+  "checkver": "github",
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/dinedal/textql/releases/download/v$version/textql_$version_windows_amd64.zip"
+      }
+    },
+    "hash": {
+      "url": "$baseurl/checksums.txt"
+    }
+  }
+}
