@@ -1,23 +1,40 @@
 {
-  "version": "1.1.0",
+  "version": "2.1.0",
   "description": "🎉跨平台的剪贴板管理工具 | Cross-platform clipboard management tool",
-  "homepage": "https://github.com/EcoPasteHub/EcoPaste",
+  "homepage": "https://ecopaste-website.vercel.app/",
   "license": {
     "identifier": "Apache-2.0 license",
-    "url": "https://github.com/EcoPasteHub/EcoPaste#Apache-2.0-1-ov-file"
+    "url": "https://github.com/ayangweb/EcoPaste#Apache-2.0-1-ov-file"
   },
-  "url": "https://gh-proxy.org/https://github.com/EcoPasteHub/EcoPaste/releases/download/v1.1.0/EcoPaste_1.1.0_x64-setup.exe",
-  "hash": "8a437d9f2cd960184942e0b1a2d1063566501928ead07cf82bc0959da534b5bf",
-  "pre_install": "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\uninst*\" -Force -Recurse",
+  "architecture": {
+    "64bit": {
+      "url": "https://gh-proxy.org/https://github.com/ayangweb/EcoPaste/releases/download/v2.1.0/ecopaste-2.1.0-windows-x64-setup.exe#/dl.7z",
+      "hash": "a91a4f30ca842160a6e575d25c46c8154fe237b2d1c1c93696ad056f160212c9"
+    },
+    "arm64": {
+      "url": "https://gh-proxy.org/https://github.com/ayangweb/EcoPaste/releases/download/v2.1.0/ecopaste-2.1.0-windows-arm64-setup.exe#/dl.7z",
+      "hash": "ffd2be65955a7cbc3984ab094af909962c1fab542b492d5304206f512e367aae"
+    }
+  },
+  "pre_install": "Remove-Item \"$dir\\Uninst*\" -Force -Recurse",
   "installer": {
     "script": [
-      "ensure \"$persist_dir\" | Out-Null",
-      "New-Item \"$env:APPDATA\\com.ayangweb.EcoPaste\" -ItemType Junction -Target \"$persist_dir\" | Out-Null"
+      "# handle runtime cache",
+      "Import-Module $(Join-Path $(Find-BucketDirectory -Root -Name spc) scripts/AppsUtils.psm1)",
+      "Mount-ExternalRuntimeData -Source \"$persist_dir\\userdata\" -Target \"$env:LOCALAPPDATA\\com.ayangweb.eco-paste\"",
+      "Mount-ExternalRuntimeData -Source \"$persist_dir\\appdata\" -Target \"$env:APPDATA\\com.ayangweb.eco-paste\"",
+      "Remove-Module -Name AppsUtils"
     ]
   },
   "uninstaller": {
-    "script": "Remove-Item \"$env:APPDATA\\com.ayangweb.EcoPaste\" -Recurse -Force -ErrorAction 'SilentlyContinue'"
+    "script": [
+      "Import-Module $(Join-Path $(Find-BucketDirectory -Root -Name spc) scripts/AppsUtils.psm1)",
+      "Dismount-ExternalRuntimeData -Target \"$env:LOCALAPPDATA\\com.ayangweb.eco-paste\"",
+      "Dismount-ExternalRuntimeData -Target \"$env:APPDATA\\com.ayangweb.eco-paste\"",
+      "Remove-Module -Name AppsUtils"
+    ]
   },
+  "bin": "EcoPaste.exe",
   "shortcuts": [
     [
       "EcoPaste.exe",
@@ -25,11 +42,21 @@
     ]
   ],
   "checkver": {
-    "github": "https://api.github.com/repos/EcoPasteHub/EcoPaste/releases/latest",
+    "github": "https://api.github.com/repos/ayangweb/EcoPaste/releases/latest",
     "jp": "$.tag_name",
     "regex": "v([\\d.]+)"
   },
   "autoupdate": {
-    "url": "https://gh-proxy.org/https://github.com/EcoPasteHub/EcoPaste/releases/download/v$version/EcoPaste_$version_x64-setup.exe"
+    "architecture": {
+      "64bit": {
+        "url": "https://gh-proxy.org/https://github.com/ayangweb/EcoPaste/releases/download/v$version/ecopaste-$version-windows-x64-setup.exe#/dl.7z"
+      },
+      "arm64": {
+        "url": "https://gh-proxy.org/https://github.com/ayangweb/EcoPaste/releases/download/v$version/ecopaste-$version-windows-arm64-setup.exe#/dl.7z"
+      }
+    },
+    "hash": {
+      "url": "$baseurl/$basename.sha256"
+    }
   }
 }

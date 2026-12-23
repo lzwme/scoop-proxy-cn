@@ -1,5 +1,5 @@
 {
-  "version": "0.7.7",
+  "version": "0.7.8",
   "description": "由 Pilipala 开发的 Android 电视播放器。仅提供工具，不含影视资源；内容和配置由用户自行合法获取。",
   "homepage": "https://github.com/Pilipala9919/MarcoMovie",
   "license": {
@@ -8,8 +8,8 @@
   },
   "architecture": {
     "64bit": {
-      "url": "https://gh-proxy.org/https://github.com/Pilipala9919/MarcoMovie/releases/download/windows-v0.7.7/MarcoMovie-0.7.7-windows-x64-setup.exe",
-      "hash": "28efb3c6884298115a4b225a8b8f4478c4ffb3dc2946c94019a6ce435e7637f4"
+      "url": "https://gh-proxy.org/https://github.com/Pilipala9919/MarcoMovie/releases/download/windows-v0.7.8/MarcoMovie-0.7.8-windows-x64-setup.exe",
+      "hash": "2dfd4621e8ee567d9251731f93ef0c545f65795c2a9f68c92c1a2aadb6941510"
     }
   },
   "innosetup": true,
@@ -17,13 +17,17 @@
     "script": [
       "# handle runtime cache",
       "Import-Module $(Join-Path $(Find-BucketDirectory -Root -Name spc) scripts/AppsUtils.psm1)",
-      "Mount-ExternalRuntimeData -Source \"$persist_dir\\appdata\" -Target \"$env:APPDATA\\com.example\"",
+      "Mount-ExternalRuntimeData -Source \"$persist_dir\\appdata\\MarcoMovie\" -Target \"$env:LOCALAPPDATA\\com.example\"",
+      "Mount-ExternalRuntimeData -Source \"$persist_dir\\appdata\\marco_movie\" -Target \"$env:LOCALAPPDATA\\MarcoMovie\"",
+      "Mount-ExternalRuntimeData -Source \"$persist_dir\\userdata\" -Target \"$env:APPDATA\\com.example\"",
       "Remove-Module -Name AppsUtils"
     ]
   },
   "uninstaller": {
     "script": [
       "Import-Module $(Join-Path $(Find-BucketDirectory -Root -Name spc) scripts/AppsUtils.psm1)",
+      "Dismount-ExternalRuntimeData -Target \"$env:LOCALAPPDATA\\com.example\"",
+      "Dismount-ExternalRuntimeData -Target \"$env:LOCALAPPDATA\\MarcoMovie\"",
       "Dismount-ExternalRuntimeData -Target \"$env:APPDATA\\com.example\"",
       "Remove-Module -Name AppsUtils"
     ]

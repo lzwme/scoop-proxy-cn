@@ -1,0 +1,33 @@
+{
+  "version": "0.11.1",
+  "description": "Workspace engine for local and remote coding agents, managing Git worktrees and terminal sessions",
+  "homepage": "https://kwt.sh",
+  "license": "Apache-2.0",
+  "suggest": {
+    "Git": "git"
+  },
+  "architecture": {
+    "64bit": {
+      "url": "https://gh-proxy.org/https://github.com/kenn-io/kwt/releases/download/v0.11.1/kwt_0.11.1_windows_amd64.zip",
+      "hash": "c22505512cff42baec9ec1cedd31ccedb4501483a2281c4cff7165f646096358"
+    },
+    "arm64": {
+      "url": "https://gh-proxy.org/https://github.com/kenn-io/kwt/releases/download/v0.11.1/kwt_0.11.1_windows_arm64.zip",
+      "hash": "763e86d929b24e0314bfe43f2c207826830c3af5f45b9557e03b622a0fd4dbc5"
+    }
+  },
+  "bin": "kwt.exe",
+  "checkver": {
+    "github": "https://github.com/kenn-io/kwt"
+  },
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://gh-proxy.org/https://github.com/kenn-io/kwt/releases/download/v$version/kwt_$version_windows_amd64.zip"
+      },
+      "arm64": {
+        "url": "https://gh-proxy.org/https://github.com/kenn-io/kwt/releases/download/v$version/kwt_$version_windows_arm64.zip"
+      }
+    }
+  }
+}

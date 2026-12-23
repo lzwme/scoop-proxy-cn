@@ -17,7 +17,12 @@
     "script": [
       "$ErrorActionPreference = 'Stop'",
       "$url = 'https://download.quark.cn/download/quarkclouddrivepc?platform=pc&ch=pckk@app_downloader_fail'",
-      "$response = Invoke-WebRequest -Uri $url -Method Head -UseBasicParsing -MaximumRedirection 5 -TimeoutSec 25",
+      "try {",
+      "    $response = Invoke-WebRequest -Uri $url -Method Head -UseBasicParsing -MaximumRedirection 5 -TimeoutSec 25 -ErrorAction Stop",
+      "} catch {",
+      "    Write-Warning ('Quark Cloud Drive checkver skipped: ' + $_.Exception.Message)",
+      "    return",
+      "}",
       "$final = if ($PSVersionTable.PSEdition -eq 'Desktop') { $response.BaseResponse.ResponseUri } else { $response.BaseResponse.RequestMessage.RequestUri }",
       "$final.AbsoluteUri"
     ],

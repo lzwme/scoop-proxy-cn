@@ -1,31 +1,55 @@
 {
-  "version": "1.5.0.6",
+  "version": "2.4.0",
   "description": "👻 在Windows上统计软件使用时长和网站浏览时长",
-  "homepage": "https://github.com/Planshit/Tai",
+  "homepage": "https://github.com/woijfwefw/Tai",
   "license": {
     "identifier": "MIT license",
-    "url": "https://github.com/Planshit/Tai/blob/master/LICENSE"
+    "url": "https://github.com/woijfwefw/Tai#MIT-1-ov-file"
   },
   "notes": ".NET Framework 4.6.1 is required.",
-  "url": "https://gh-proxy.org/https://github.com/Planshit/Tai/releases/download/1.5.0.6/Tai1.5.0.6.zip",
-  "hash": "7d55788ab79ecf7893ee5e160496698bc772511d9600336524d1858369766327",
+  "url": "https://gh-proxy.org/https://github.com/woijfwefw/Tai/releases/download/v2.4.0/Tai_2.4.0_x64-setup.exe#/dl.7z",
+  "hash": "e5708373e0e5ddfa67aa31c9e09cae676cc2697b01684f0741f6f9bb1b04533d",
+  "pre_install": "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\uninst*\" -Force -Recurse",
+  "installer": {
+    "script": [
+      "# handle runtime cache",
+      "Import-Module $(Join-Path $(Find-BucketDirectory -Root -Name spc) scripts/AppsUtils.psm1)",
+      "Mount-ExternalRuntimeData -Source \"$persist_dir\\userdata\" -Target \"$env:LOCALAPPDATA\\io.github.woijfwefw.tai\"",
+      "Remove-Module -Name AppsUtils"
+    ]
+  },
+  "uninstaller": {
+    "script": [
+      "Import-Module $(Join-Path $(Find-BucketDirectory -Root -Name spc) scripts/AppsUtils.psm1)",
+      "Dismount-ExternalRuntimeData -Target \"$env:LOCALAPPDATA\\io.github.woijfwefw.tai\"",
+      "Remove-Module -Name AppsUtils"
+    ]
+  },
+  "bin": [
+    [
+      "tai-app.exe",
+      "Tai"
+    ]
+  ],
   "shortcuts": [
     [
-      "tai.exe",
+      "tai-app.exe",
       "Tai"
     ]
   ],
   "persist": [
-    "AppIcons",
     "Data",
     "Log"
   ],
   "checkver": {
-    "github": "https://api.github.com/repos/Planshit/Tai/releases",
-    "jsonpath": "$[0].assets[*].browser_download_url",
-    "regex": "/releases/download/([\\d.]+)/(?<file>.*?\\.zip)"
+    "github": "https://api.github.com/repos/woijfwefw/Tai/releases",
+    "jp": "$[0].tag_name",
+    "regex": "v([\\d.]+)"
   },
   "autoupdate": {
-    "url": "https://gh-proxy.org/https://github.com/Planshit/Tai/releases/download/$version/$matchFile"
+    "url": "https://gh-proxy.org/https://github.com/woijfwefw/Tai/releases/download/v$version/Tai_$version_x64-setup.exe#/dl.7z",
+    "hash": {
+      "url": "$baseurl/$basename.sha256"
+    }
   }
 }
