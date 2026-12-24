@@ -1,0 +1,41 @@
+{
+  "version": "0.0.42",
+  "description": "A clean-room OneNote recreation for local files and sync on your terms.",
+  "homepage": "https://notecraft.cloud/",
+  "license": "MIT OR Apache-2.0",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/AlienTechSoftware/notecraft/releases/download/v0.0.42/notecraft-0.0.42-windows-x64-portable.zip",
+      "hash": "5f047cdf3572219b19efbfa864be77af9b50f2d1252f046d976070526916c4d2",
+      "extract_dir": "notecraft-0.0.42-windows-x64-portable",
+      "installer": {
+        "script": "Remove-Item \"$dir\\demo\" -Recurse -Force -ErrorAction SilentlyContinue"
+      }
+    }
+  },
+  "bin": [
+    "notecraft.exe",
+    "notecraft-cli.exe"
+  ],
+  "shortcuts": [
+    [
+      "notecraft.exe",
+      "NoteCraft"
+    ]
+  ],
+  "checkver": {
+    "github": "https://github.com/AlienTechSoftware/notecraft"
+  },
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/AlienTechSoftware/notecraft/releases/download/v$version/notecraft-$version-windows-x64-portable.zip",
+        "extract_dir": "notecraft-$version-windows-x64-portable",
+        "hash": {
+          "url": "$baseurl/SHA256SUMS.txt",
+          "regex": "(?m)^([a-f0-9]+)\\s+notecraft-$version-windows-x64-portable\\.zip$"
+        }
+      }
+    }
+  }
+}
