@@ -1,12 +1,23 @@
 {
-  "version": "0.1.1",
+  "version": "0.3.0",
   "description": "Ping over a TCP connection, written in Go",
   "homepage": "https://github.com/cloverstd/tcping",
   "license": "MIT",
   "architecture": {
     "64bit": {
-      "url": "https://gh-proxy.org/https://github.com/cloverstd/tcping/releases/download/v0.1.1/tcping-windows-amd64-v0.1.1.tar.gz",
-      "hash": "5a7066670bbc00a9d1c74af8b7e34179f8770e5aeda3eec71b5413554c79209c"
+      "url": "https://gh-proxy.org/https://github.com/cloverstd/tcping/releases/download/v0.3.0/tcping-windows-amd64-v0.3.0.zip",
+      "hash": "f47bbdca5ba37df559456dd108cdc393f7e8930462c0e1a1fc862125380940e6",
+      "extract_dir": "windows-amd64"
+    },
+    "32bit": {
+      "url": "https://gh-proxy.org/https://github.com/cloverstd/tcping/releases/download/v0.3.0/tcping-windows-386-v0.3.0.zip",
+      "hash": "d8246cb94ad8e33e4340b638abc6ede6e5e55c289cc887488842170a28ea9aa4",
+      "extract_dir": "windows-386"
+    },
+    "arm64": {
+      "url": "https://gh-proxy.org/https://github.com/cloverstd/tcping/releases/download/v0.3.0/tcping-windows-arm64-v0.3.0.zip",
+      "hash": "2dde7380288e90ed66aec18bfc5f638e89b7e74e47b9abbf2a013c417dce0195",
+      "extract_dir": "windows-arm64"
     }
   },
   "bin": "tcping.exe",
@@ -14,7 +25,13 @@
   "autoupdate": {
     "architecture": {
       "64bit": {
-        "url": "https://gh-proxy.org/https://github.com/cloverstd/tcping/releases/download/v$version/tcping-windows-amd64-v$version.tar.gz"
+        "url": "https://gh-proxy.org/https://github.com/cloverstd/tcping/releases/download/v$version/tcping-windows-amd64-v$version.zip"
+      },
+      "32bit": {
+        "url": "https://gh-proxy.org/https://github.com/cloverstd/tcping/releases/download/v$version/tcping-windows-386-v$version.zip"
+      },
+      "arm64": {
+        "url": "https://gh-proxy.org/https://github.com/cloverstd/tcping/releases/download/v$version/tcping-windows-arm64-v$version.zip"
       }
     }
   }

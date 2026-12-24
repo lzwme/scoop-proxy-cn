@@ -1,26 +1,26 @@
 {
-  "version": "4715-7546104",
-  "description": "Experimental PlayStation Vita emulator",
+  "version": "4731",
+  "description": "Sony PlayStation Vita emulator",
   "homepage": "https://vita3k.org",
   "license": "GPL-2.0-only",
-  "suggest": {
-    "vcredist": "extras/vcredist2022",
-    "PS Vita Firmware": "games/psv-system-software"
-  },
   "notes": [
     "ATTENTION: Vita3K requires official PS Vita firmware to function.",
     "Install the psv-system-software package.",
     "You must still manually load PSVUPDAT.PUP and PSP2UPDAT.PUP through Vita3K",
     "See the quickstart guide for further instructions: https://vita3k.org/quickstart"
   ],
+  "suggest": {
+    "vcredist": "extras/vcredist2022",
+    "PS Vita Firmware": "emulators/psv-system-software"
+  },
   "architecture": {
     "64bit": {
-      "url": "https://gh-proxy.org/https://github.com/Vita3K/Vita3K/releases/download/continuous/windows-latest.zip",
-      "hash": "6c813ed15a3ff9ed48692e34896ffbc1491093f8c63334cbe86af7542280869d"
+      "url": "https://gh-proxy.org/https://github.com/Vita3K/Vita3K-builds/releases/download/4731/vita3k-4731-9dac1d0d7-windows-x86_64.7z",
+      "hash": "07c08a9a203a21d49008469bb7d41218dc6b4abf86a07917ff53f9435e6a1860"
     },
     "arm64": {
-      "url": "https://gh-proxy.org/https://github.com/Vita3K/Vita3K/releases/download/continuous/windows-arm64-latest.zip",
-      "hash": "fc1e57d2875d6dea898a173d1c3a403620d0df19e27c057d64ce0d3a58665ac6"
+      "url": "https://gh-proxy.org/https://github.com/Vita3K/Vita3K-builds/releases/download/4731/vita3k-4731-9dac1d0d7-windows-arm64.7z",
+      "hash": "1390af1869927b8b9c0065cda1238d776f54f3cd5ea9ee82dda2297a2f2e0b41"
     }
   },
   "pre_install": [
@@ -28,11 +28,10 @@
     "   New-Item \"$dir\\config.yml\" | Out-Null",
     "}"
   ],
-  "bin": "Vita3K.exe",
   "shortcuts": [
     [
       "Vita3K.exe",
-      "Vita3K"
+      "Sony PlayStation Vita [vita][vita3k]"
     ]
   ],
   "persist": [
@@ -40,30 +39,17 @@
     "config.yml"
   ],
   "checkver": {
-    "script": [
-      "$url = 'https://github.com/Vita3K/Vita3K/releases/tag/continuous'",
-      "$build_regex = 'Vita3K Build: (\\d+)'",
-      "$commit_regex = 'Corresponding commit: ([a-f0-9]{7})'",
-      "",
-      "$cont = (Invoke-WebRequest $url -UseBasicParsing).Content",
-      "",
-      "if(!($cont -match $build_regex)) { error \"Could match '$build_regex' on '$url'\"; break }",
-      "$build_number = $matches[1]",
-      "if(!($cont -match $commit_regex)) { error \"Could match '$commit_regex' on '$url'\"; break }",
-      "$commit_sha = $matches[1]",
-      "",
-      "$script_ver = \"$build_number-$commit_sha\"",
-      "Write-Output $script_ver"
-    ],
-    "regex": "(\\d+-[a-f0-9]{7})"
+    "url": "https://api.github.com/repos/Vita3K/Vita3K-builds/releases/latest",
+    "jsonpath": "$.assets[?(@.name =~ /vita3k-[\\d]+-[a-f\\d]+-windows-x86_64\\.7z$/)].browser_download_url",
+    "regex": "releases/download/(?<build>\\d+)/vita3k-(?<version>\\d+)-(?<commit>[a-f\\d]+)-windows-x86_64\\.7z"
   },
   "autoupdate": {
     "architecture": {
       "64bit": {
-        "url": "https://gh-proxy.org/https://github.com/Vita3K/Vita3K/releases/download/continuous/windows-latest.zip"
+        "url": "https://gh-proxy.org/https://github.com/Vita3K/Vita3K-builds/releases/download/$matchBuild/vita3k-$version-$matchCommit-windows-x86_64.7z"
       },
       "arm64": {
-        "url": "https://gh-proxy.org/https://github.com/Vita3K/Vita3K/releases/download/continuous/windows-arm64-latest.zip"
+        "url": "https://gh-proxy.org/https://github.com/Vita3K/Vita3K-builds/releases/download/$matchBuild/vita3k-$version-$matchCommit-windows-arm64.7z"
       }
     }
   }

@@ -1,0 +1,50 @@
+{
+  "version": "1.61.0.3",
+  "description": "A fast, native reader for PDF, ebooks, comics and Markdown. Rust and GPUI, pages by MuPDF.",
+  "homepage": "https://kitab.t21.dev",
+  "license": "AGPL-3.0-or-later",
+  "notes": [
+    "Kitab runs in portable mode under Scoop: your library and settings live in",
+    "$persist_dir\\data and survive updates.",
+    "The kitab command opens files in Kitab, and runs its tools (kitab help).",
+    "Quit Kitab before `scoop update kitab`."
+  ],
+  "architecture": {
+    "64bit": {
+      "url": "https://gh-proxy.org/https://github.com/kiennq/kitab/releases/download/v1.61.0.3/Kitab_1.61.0.3_x64_portable.zip",
+      "hash": "1a9bd0f9bf12ed4289ee9d4c085ab7eaed1abf256906d0b10f8f0ed2b2821f71"
+    }
+  },
+  "extract_dir": "Kitab",
+  "bin": [
+    [
+      "bin\\kitab.exe",
+      "kitab"
+    ]
+  ],
+  "shortcuts": [
+    [
+      "kitab.exe",
+      "Kitab Reader"
+    ]
+  ],
+  "persist": "data",
+  "uninstaller": {
+    "script": [
+      "# Uninstalling (not updating): file types and right-click tools that open this copy come off.",
+      "if ($cmd -eq 'uninstall') {",
+      "    Start-Process -FilePath \"$dir\\kitab.exe\" -ArgumentList '--unregister' -Wait -WindowStyle Hidden -ErrorAction SilentlyContinue",
+      "}"
+    ]
+  },
+  "checkver": {
+    "github": "https://github.com/kiennq/kitab"
+  },
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://gh-proxy.org/https://github.com/kiennq/kitab/releases/download/v$version/Kitab_$version_x64_portable.zip"
+      }
+    }
+  }
+}

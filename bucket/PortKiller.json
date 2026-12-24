@@ -1,0 +1,41 @@
+{
+  "version": "3.4.0",
+  "description": "Cross-platform port management tool: monitor listening ports, kill processes, manage kubectl port forwards and Cloudflare tunnels.",
+  "homepage": "https://github.com/productdevbook/port-killer",
+  "license": "MIT",
+  "notes": [
+    "PortKiller is a framework-dependent .NET 9 build; desktop runtime 9.0 is required and not shipped with Scoop.",
+    "If it fails to start, install the .NET 9 Desktop Runtime from https://dotnet.microsoft.com/download/dotnet/9.0",
+    "Settings are stored in %LOCALAPPDATA%\\PortKiller."
+  ],
+  "architecture": {
+    "64bit": {
+      "url": "https://gh-proxy.org/https://github.com/productdevbook/port-killer/releases/download/v3.4.0/PortKiller-v3.4.0-windows-x64.zip",
+      "hash": "1e5cfacc2e7e1f99fc889c10d7fba66671d2336d3bd08a2d4e1a533a40f2182b"
+    },
+    "arm64": {
+      "url": "https://gh-proxy.org/https://github.com/productdevbook/port-killer/releases/download/v3.4.0/PortKiller-v3.4.0-windows-arm64.zip",
+      "hash": "1515687802a5bc4865e139f764aa222f8dc9d3f47780ca93c3b814d8f20742d2"
+    }
+  },
+  "bin": "PortKiller.exe",
+  "shortcuts": [
+    [
+      "PortKiller.exe",
+      "PortKiller"
+    ]
+  ],
+  "checkver": {
+    "github": "https://github.com/productdevbook/port-killer"
+  },
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://gh-proxy.org/https://github.com/productdevbook/port-killer/releases/download/v$version/PortKiller-v$version-windows-x64.zip"
+      },
+      "arm64": {
+        "url": "https://gh-proxy.org/https://github.com/productdevbook/port-killer/releases/download/v$version/PortKiller-v$version-windows-arm64.zip"
+      }
+    }
+  }
+}

@@ -1,37 +1,35 @@
 {
-  "version": "0.3.0",
+  "version": "0.4.10",
   "description": "A CLI utility for exporting data from Ente Photos",
   "homepage": "https://github.com/ente/ente",
   "license": "AGPL-3.0",
+  "notes": [
+    "This is Ente's new CLI for terminals and agents.",
+    "Commands have changed; see the documentation and migration guide before switching from the previous CLI:",
+    "https://ente.com/help/cli/migration"
+  ],
   "architecture": {
     "64bit": {
-      "url": "https://gh-proxy.org/https://github.com/ente/ente/releases/download/cli-v0.3.0/ente-cli-v0.3.0-windows-amd64.zip",
-      "hash": "164749883dfc2176943c3eff11eb8a210d4b00ffc0f5fd116aec6bf713655157"
-    },
-    "32bit": {
-      "url": "https://gh-proxy.org/https://github.com/ente/ente/releases/download/cli-v0.3.0/ente-cli-v0.3.0-windows-386.zip",
-      "hash": "2f105fd4429105d9f92031c12238fbf114b3ae4a8e337ada76de9b347fb5e807"
+      "url": "https://gh-proxy.org/https://github.com/ente/ente/releases/download/ente-cli-v0.4.10/ente-cli-v0.4.10-windows-amd64.zip",
+      "hash": "95b8fdac45f440b271953430cdda1a7f7dbf9e6b484e43201228c484544af32a"
     },
     "arm64": {
-      "url": "https://gh-proxy.org/https://github.com/ente/ente/releases/download/cli-v0.3.0/ente-cli-v0.3.0-windows-arm64.zip",
-      "hash": "ac5f310356531ffb6761ff9548f2a45d8a38a9fb2c86032f0c912caaee72d586"
+      "url": "https://gh-proxy.org/https://github.com/ente/ente/releases/download/ente-cli-v0.4.10/ente-cli-v0.4.10-windows-arm64.zip",
+      "hash": "b74f2d7561fad3fb49c137f6559dc5135e85473492d41be0ff493fd680d907f5"
     }
   },
   "bin": "ente.exe",
   "checkver": {
     "url": "https://github.com/ente/ente/releases?q=cli",
-    "regex": "/releases/tag/(?:cli-v)?([\\d.]+)\""
+    "regex": "/releases/tag/(?:ente-cli-v|cli-v)?([\\d.]+)\""
   },
   "autoupdate": {
     "architecture": {
       "64bit": {
-        "url": "https://gh-proxy.org/https://github.com/ente/ente/releases/download/cli-v$version/ente-cli-v$version-windows-amd64.zip"
-      },
-      "32bit": {
-        "url": "https://gh-proxy.org/https://github.com/ente/ente/releases/download/cli-v$version/ente-cli-v$version-windows-386.zip"
+        "url": "https://gh-proxy.org/https://github.com/ente/ente/releases/download/ente-cli-v$version/ente-cli-v$version-windows-amd64.zip"
       },
       "arm64": {
-        "url": "https://gh-proxy.org/https://github.com/ente/ente/releases/download/cli-v$version/ente-cli-v$version-windows-arm64.zip"
+        "url": "https://gh-proxy.org/https://github.com/ente/ente/releases/download/ente-cli-v$version/ente-cli-v$version-windows-arm64.zip"
       }
     },
     "hash": {

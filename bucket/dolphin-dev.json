@@ -1,6 +1,6 @@
 {
-  "version": "2609-404",
-  "description": "A Nintendo GameCube and Wii emulator, with enhancements and Netplay. (development version)",
+  "version": "2609-441",
+  "description": "A Nintendo GameCube and Wii emulator",
   "homepage": "https://dolphin-emu.org/",
   "license": {
     "identifier": "GPL-2.0-or-later",
@@ -11,13 +11,13 @@
   },
   "architecture": {
     "64bit": {
-      "url": "https://dl.dolphin-emu.org/builds/78/08/dolphin-master-2609-404-x64.7z",
-      "hash": "ee6b6e3ef89657d2b2bc49f1ae92294539436130c67d7e98134ab7c7593840e8",
+      "url": "https://dl.dolphin-emu.org/builds/71/e4/dolphin-master-2609-441-x64.7z",
+      "hash": "40ba2c9cdbca53b9c0e09a12fca60bed43c284d5241a268daac49dc2aad79e3b",
       "extract_dir": "Dolphin-x64"
     },
     "arm64": {
-      "url": "https://dl.dolphin-emu.org/builds/30/aa/dolphin-master-2609-404-arm64.7z",
-      "hash": "75950e6e313f3629f2d96e967c171e836fe573372902a91d37cfb689ed8a2595",
+      "url": "https://dl.dolphin-emu.org/builds/2f/14/dolphin-master-2609-441-arm64.7z",
+      "hash": "bf34cd99793ac2badc089b2ecabb92460bc80d5d4f477693e52519e6e2504e36",
       "extract_dir": "Dolphin-ARM64"
     }
   },
@@ -32,10 +32,6 @@
   "post_install": "Set-Content -Value $null -Path \"$dir\\portable.txt\"",
   "bin": [
     [
-      "Dolphin.exe",
-      "dolphin-dev"
-    ],
-    [
       "DolphinTool.exe",
       "dolphintool-dev"
     ]
@@ -43,13 +39,24 @@
   "shortcuts": [
     [
       "Dolphin.exe",
-      "Dolphin (Development)"
+      "Nintendo GameCube & Wii [ngc][dolphin] (dev)"
     ]
   ],
   "persist": "User",
   "checkver": {
     "url": "https://dolphin-emu.org/update/latest/dev",
-    "regex": "\"shortrev\":\\s*\"(?<version>[\\w-]+)\"(?=[\\s\\S]*builds/(?<prefix1>[a-f0-9]{2}/[a-f0-9]{2})/dolphin-master-\\k<version>-x64\\.7z)(?=[\\s\\S]*builds/(?<prefix2>[a-f0-9]{2}/[a-f0-9]{2})/dolphin-master-\\k<version>-arm64\\.7z)"
+    "script": [
+      "$release = Invoke-RestMethod $url",
+      "$windowsX64 = $release.artifacts | Where-Object { $_.system -eq 'Windows x64' } | Select-Object -First 1",
+      "$windowsArm64 = $release.artifacts | Where-Object { $_.system -eq 'Windows arm64' } | Select-Object -First 1",
+      "if (!$windowsX64 -or !$windowsArm64) { throw 'Could not find both Windows builds in the latest Dolphin metadata' }",
+      "if ($windowsX64.url -notmatch '/builds/(?<prefix1>[a-f0-9]{2}/[a-f0-9]{2})/') { throw 'Could not find the Windows x64 build path' }",
+      "$prefix1 = $Matches.prefix1",
+      "if ($windowsArm64.url -notmatch '/builds/(?<prefix2>[a-f0-9]{2}/[a-f0-9]{2})/') { throw 'Could not find the Windows ARM64 build path' }",
+      "$prefix2 = $Matches.prefix2",
+      "return \"$($release.shortrev) $prefix1 $prefix2\""
+    ],
+    "regex": "(?<version>[\\w-]+) (?<prefix1>[a-f0-9]{2}/[a-f0-9]{2}) (?<prefix2>[a-f0-9]{2}/[a-f0-9]{2})"
   },
   "autoupdate": {
     "architecture": {

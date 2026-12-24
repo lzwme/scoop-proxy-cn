@@ -1,0 +1,26 @@
+{
+  "version": "0.9.0",
+  "description": "A lightweight, native internet speed test TUI and CLI written in Rust",
+  "homepage": "https://picogeeks.com/tools/blip/",
+  "license": "MIT",
+  "architecture": {
+    "64bit": {
+      "url": "https://gh-proxy.org/https://github.com/picogeeks/blip/releases/download/v0.9.0/blip-windows-x86_64.exe#/blip.exe",
+      "hash": "e07dc6c65029202ac262e03ff837ae2e85cf819b3733ef1bfacfa14bc857ddd1"
+    }
+  },
+  "bin": "blip.exe",
+  "checkver": {
+    "github": "https://github.com/picogeeks/blip"
+  },
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://gh-proxy.org/https://github.com/picogeeks/blip/releases/download/v$version/blip-windows-x86_64.exe#/blip.exe"
+      }
+    },
+    "hash": {
+      "url": "$baseurl/SHA256SUMS"
+    }
+  }
+}
