@@ -1,0 +1,31 @@
+{
+  "version": "0.1.9",
+  "description": "A desktop front end for mpv, Qt interface, focused on improving the everyday experience.",
+  "homepage": "https://github.com/wzv5/oxbow-player",
+  "license": "GPL-3.0-or-later",
+  "notes": "To set and unset file type associations, run '$dir\\oxbow-register.bat' and '$dir\\oxbow-unregister.bat', respectively.",
+  "suggest": {
+    "yt-dlp": "yt-dlp"
+  },
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/wzv5/oxbow-player/releases/download/v0.1.9/oxbow-windows-x64-portable.7z",
+      "hash": "22f1163a94c99c0421f57a71e3506a0dfd0900c9b109073ffc50410922efe7d7"
+    }
+  },
+  "extract_dir": "oxbow",
+  "bin": "oxbow.com",
+  "shortcuts": [
+    [
+      "oxbow.exe",
+      "Oxbow Player"
+    ]
+  ],
+  "persist": "portable_config",
+  "checkver": {
+    "github": "https://github.com/wzv5/oxbow-player"
+  },
+  "autoupdate": {
+    "url": "https://github.com/wzv5/oxbow-player/releases/download/v$version/oxbow-windows-x64-portable.7z"
+  }
+}

@@ -1,10 +1,10 @@
 {
+  "version": "9.0.4",
+  "description": "A simple disk benchmark software.",
   "homepage": "https://crystalmark.info/en/software/crystaldiskmark/",
-  "description": "CrystalDiskMark is a disk benchmark software.",
   "license": "MIT",
-  "version": "9.0.3",
-  "url": "https://sourceforge.net/projects/crystaldiskmark/files/9.0.3/CrystalDiskMark9_0_3Aoi.zip",
-  "hash": "sha1:9b7046c73dcd5844f911597b868e7c83ae425a04",
+  "url": "https://zenlayer.dl.sourceforge.net/project/crystaldiskmark/9.0.4/CrystalDiskMark9_0_4Aoi.zip",
+  "hash": "sha1:82128b295b420dbb993d559721df65db6f7bf4fc",
   "architecture": {
     "64bit": {
       "shortcuts": [
@@ -32,21 +32,22 @@
     }
   },
   "pre_install": [
-    "$ls = @('DiskMark64A.ini', 'DiskMark32A.ini', 'DiskMarkA64A.ini')",
-    "foreach ($name in $ls) {",
-    "  if (!(Test-Path \"$persist_dir/$name\")) { Add-Content \"$persist_dir/$name\" $null }",
+    "'DiskMark32A.ini', 'DiskMark64A.ini', 'DiskMarkA64A.ini' | ForEach-Object {",
+    "    if (-not (Test-Path \"$persist_dir\\$_\")) {",
+    "        New-Item \"$dir\\$_\" -ItemType File | Out-Null",
+    "    }",
     "}"
   ],
   "persist": [
-    "DiskMark64A.ini",
     "DiskMark32A.ini",
+    "DiskMark64A.ini",
     "DiskMarkA64A.ini"
   ],
   "checkver": {
-    "url": "https://crystalmark.info/en/download/",
-    "regex": "CrystalDiskMark\\s+([\\d.]+)\\s"
+    "sourceforge": "crystaldiskmark",
+    "regex": "([\\d.a-zA-Z]+)/CrystalDiskMark.*.zip"
   },
   "autoupdate": {
-    "url": "https://sourceforge.net/projects/crystaldiskmark/files/$version/CrystalDiskMark$underscoreVersionAoi.zip"
+    "url": "https://zenlayer.dl.sourceforge.net/project/crystaldiskmark/$version/CrystalDiskMark$underscoreVersionAoi.zip"
   }
 }

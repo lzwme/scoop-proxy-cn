@@ -1,6 +1,6 @@
 {
-  "version": "2.3.2.2845",
-  "description": "Universal Pasteboard Across Devices",
+  "version": "3.0.0.3190",
+  "description": "Cross-device clipboard sync for macOS, Windows & Linux — end-to-end encrypted, LAN-only, no cloud. OCR, CLI and MCP server built in.",
   "homepage": "https://crosspaste.com/",
   "license": {
     "identifier": "AGPL-3.0 license",
@@ -8,28 +8,38 @@
   },
   "architecture": {
     "64bit": {
-      "url": "https://github.com/CrossPaste/crosspaste-desktop/releases/download/2.3.2.2845/crosspaste-2.3.2-2845.x64.msix#/dl.7z",
-      "hash": "08e005010034e4c4749beafdd5877b13214e856302b91b2373178396c94ec718",
-      "pre_install": "Remove-Item \"$dir\\*.xml\", \"$dir\\Appx*\", \"$dir\\res*\", \"$dir\\update*\" -Force -Recurse"
+      "url": "https://github.com/CrossPaste/crosspaste-desktop/releases/download/3.0.0.3190/CrossPaste-3.0.0-windows-x64-setup.exe",
+      "hash": "af1942bb502dff9b0235a8f46eb661c63300b00d72d792c1775c1555e1457d0d"
+    },
+    "arm64": {
+      "url": "https://github.com/CrossPaste/crosspaste-desktop/releases/download/3.0.0.3190/CrossPaste-3.0.0-windows-arm64-setup.exe",
+      "hash": "8c9ad807d7a52ae6dc7d59b73ba46775c75de1e7db782a0baf3ad9c01adeedaa"
     }
   },
-  "bin": "bin\\CrossPaste.exe",
+  "innosetup": true,
+  "bin": "CrossPaste.exe",
   "shortcuts": [
     [
-      "bin\\CrossPaste.exe",
+      "CrossPaste.exe",
       "CrossPaste"
     ]
   ],
   "checkver": {
     "github": "https://api.github.com/repos/CrossPaste/crosspaste-desktop/releases/latest",
     "jp": "$.assets[*].browser_download_url",
-    "regex": "/releases/download/([\\d.]+)/crosspaste-([\\d.]+)-([\\d.]+)\\.x64\\.msix"
+    "regex": "releases/download/([\\d.]+)/CrossPaste-([\\d.]+)-windows"
   },
   "autoupdate": {
     "architecture": {
       "64bit": {
-        "url": "https://github.com/CrossPaste/crosspaste-desktop/releases/download/$version/crosspaste-$match2-$match3.x64.msix#/dl.7z"
+        "url": "https://github.com/CrossPaste/crosspaste-desktop/releases/download/$version/CrossPaste-$match2-windows-x64-setup.exe"
+      },
+      "arm64": {
+        "url": "https://github.com/CrossPaste/crosspaste-desktop/releases/download/$version/CrossPaste-$match2-windows-arm64-setup.exe"
       }
+    },
+    "hash": {
+      "url": "$baseurl/checksum.txt"
     }
   }
 }
