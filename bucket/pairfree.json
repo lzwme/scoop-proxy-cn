@@ -1,0 +1,34 @@
+{
+  "version": "0.32.0",
+  "description": "Open-source Android app to control wireless earbuds and headphones from one app: Soundcore, Bose, JBL, Sony, Galaxy Buds, AirPods, Nothing, Pixel Buds, SOUNDPEATS, QCY, 1MORE, EarFun, Cambridge Audio, OnePlus, Sennheiser, Jabra, Skullcandy, Huawei, Baseus, Dell, Fairbuds. Noise cancelling, equalizer, touch controls. No account, no internet.",
+  "homepage": "https://omega-destroyer.github.io/PairFree/",
+  "license": {
+    "identifier": "GPL-3.0 license",
+    "url": "https://github.com/Omega-Destroyer/PairFree#GPL-3.0-1-ov-file"
+  },
+  "architecture": {
+    "64bit": {
+      "url": "https://gh-proxy.org/https://github.com/Omega-Destroyer/PairFree/releases/download/v0.32.0/PairFree.exe",
+      "hash": "fbba3b0d97deed744d31c949748ada12bac2fd0f523da6f25d28e140ca0451e0"
+    }
+  },
+  "bin": "PairFree.exe",
+  "shortcuts": [
+    [
+      "PairFree.exe",
+      "PairFree"
+    ]
+  ],
+  "checkver": {
+    "github": "https://api.github.com/repos/Omega-Destroyer/PairFree/releases",
+    "jp": "$[0].tag_name",
+    "regex": "v([\\d.]+)"
+  },
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://gh-proxy.org/https://github.com/Omega-Destroyer/PairFree/releases/download/v$version/PairFree.exe"
+      }
+    }
+  }
+}

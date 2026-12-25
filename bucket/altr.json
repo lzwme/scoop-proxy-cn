@@ -1,0 +1,58 @@
+{
+  "version": "0.8.1",
+  "description": "Altare command-line client for deploying apps, managing cloud resources, and running MCP tools",
+  "homepage": "https://docs.altare.gg/cli",
+  "license": "Proprietary",
+  "architecture": {
+    "64bit": {
+      "url": "https://altare.gg/downloads/altr/0.8.1/altr-windows-amd64.exe",
+      "hash": "e2934fb2846b9e27ca1ce93f2f6863615d1dc647f47ed0a52262d7ad38ab6600",
+      "bin": [
+        [
+          "altr-windows-amd64.exe",
+          "altr"
+        ]
+      ]
+    },
+    "arm64": {
+      "url": "https://altare.gg/downloads/altr/0.8.1/altr-windows-arm64.exe",
+      "hash": "976a7c3acbdbfff0d3afe39a8e80d7e6f12375f7a6fd7bc51cafa05b13f6f803",
+      "bin": [
+        [
+          "altr-windows-arm64.exe",
+          "altr"
+        ]
+      ]
+    }
+  },
+  "checkver": {
+    "url": "https://altare.gg/downloads/altr/latest.json",
+    "jsonpath": "$.version"
+  },
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://altare.gg/downloads/altr/$version/altr-windows-amd64.exe",
+        "bin": [
+          [
+            "altr-windows-amd64.exe",
+            "altr"
+          ]
+        ]
+      },
+      "arm64": {
+        "url": "https://altare.gg/downloads/altr/$version/altr-windows-arm64.exe",
+        "bin": [
+          [
+            "altr-windows-arm64.exe",
+            "altr"
+          ]
+        ]
+      }
+    },
+    "hash": {
+      "url": "$baseurl/SHA256SUMS",
+      "regex": "$sha256\\s+$basename"
+    }
+  }
+}
