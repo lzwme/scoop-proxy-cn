@@ -1,18 +1,23 @@
 {
-  "version": "0.15.0",
+  "version": "0.15.1",
   "description": "A file explorer for Windows that never freezes",
   "homepage": "https://github.com/Koimsurai/Arke",
   "license": "AGPL-3.0-only",
-  "architecture": {
-    "64bit": {
-      "url": "https://github.com/Koimsurai/Arke/releases/download/v0.15.0/arke-0.15.0.exe#/arke.exe",
-      "hash": "4e7a38c4f50c8fe410bfbe12d691a3d0e6c6b0b936667c5f308276b465a77de1"
-    },
-    "arm64": {
-      "url": "https://github.com/Koimsurai/Arke/releases/download/v0.15.0/arke-0.15.0-arm64.exe#/arke.exe",
-      "hash": "d4f2a4e5a7c44552df5a84868e697e9b3a39377a4a6364b43c24762a443643ae"
-    }
-  },
+  "url": "https://github.com/Koimsurai/Arke/releases/download/v0.15.1/arke-0.15.1.exe#/arke.exe",
+  "hash": "abe23d5d836e31b0ac812c280d40ada60827bd49b9b0e19e9eea515c04f5513d",
+  "pre_uninstall": [
+    "if ($cmd -eq 'uninstall') {",
+    "    $arkeArgs = @('--uninstall', '--quiet')",
+    "    $scope = if ($global) { ' --global' } else { '' }",
+    "    $retry = \"scoop uninstall arke$scope\"",
+    "    if ($purge) { $retry += ' --purge' } else { $arkeArgs += '--keep-settings' }",
+    "    $arke = Start-Process \"$dir\\arke.exe\" -ArgumentList $arkeArgs -Wait -PassThru",
+    "    if ($arke.ExitCode -ne 0) {",
+    "        warn 'Arke could not undo everything it set up (for example the search service, if its administrator prompt was declined).'",
+    "        warn \"To finish, run 'scoop install arke$scope', then '$retry' again.\"",
+    "    }",
+    "}"
+  ],
   "bin": "arke.exe",
   "shortcuts": [
     [
@@ -20,37 +25,11 @@
       "Arke"
     ]
   ],
-  "notes": "Run `arke --uninstall` before `scoop uninstall arke` to remove its Explorer integration and saved passwords.",
-  "persist_external": "$env:AppData\\Arke",
-  "post_install": [
-    "$helper = (Resolve-Path \"$bucketsdir/*/scripts/persist-external.ps1\" -ErrorAction SilentlyContinue | Select-Object -First 1).Path",
-    "if (!$helper) { throw 'persist_external: persist-external.ps1 not found under scripts/ in any bucket' }",
-    ". $helper",
-    "Invoke-PersistExternalInstall"
-  ],
-  "pre_uninstall": [
-    "$helper = (Resolve-Path \"$bucketsdir/*/scripts/persist-external.ps1\" -ErrorAction SilentlyContinue | Select-Object -First 1).Path",
-    "if (!$helper) { throw 'persist_external: persist-external.ps1 not found under scripts/ in any bucket' }",
-    ". $helper",
-    "Invoke-PersistExternalUninstall"
-  ],
   "checkver": "github",
   "autoupdate": {
-    "architecture": {
-      "64bit": {
-        "url": "https://github.com/Koimsurai/Arke/releases/download/v$version/arke-$version.exe#/arke.exe",
-        "hash": {
-          "url": "https://api.github.com/repos/Koimsurai/Arke/releases/tags/v$version",
-          "jsonpath": "$.assets[?(@.name=='arke-$version.exe')].digest"
-        }
-      },
-      "arm64": {
-        "url": "https://github.com/Koimsurai/Arke/releases/download/v$version/arke-$version-arm64.exe#/arke.exe",
-        "hash": {
-          "url": "https://api.github.com/repos/Koimsurai/Arke/releases/tags/v$version",
-          "jsonpath": "$.assets[?(@.name=='arke-$version-arm64.exe')].digest"
-        }
-      }
+    "url": "https://github.com/Koimsurai/Arke/releases/download/v$version/arke-$version.exe#/arke.exe",
+    "hash": {
+      "url": "https://github.com/Koimsurai/Arke/releases/download/v$version/arke-$version.exe.sha256"
     }
   }
 }
