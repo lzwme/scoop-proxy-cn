@@ -1,0 +1,35 @@
+{
+  "version": "0.3.0",
+  "description": "Apache Maka is a desktop and command-line workspace that records AI agent actions.",
+  "homepage": "https://github.com/apache/maka",
+  "license": "Apache-2.0",
+  "architecture": {
+    "64bit": {
+      "url": "https://gh-proxy.org/https://github.com/apache/maka/releases/download/v0.3.0-incubating/Maka-0.3.0-windows-x64.zip",
+      "hash": "739683f33c6ca2bbf873b5400d79d5e5a1a44e2e057c8793c8a473fc7cf303f3"
+    }
+  },
+  "extract_dir": "Maka",
+  "bin": "maka.exe",
+  "shortcuts": [
+    [
+      "maka-desktop-shell.exe",
+      "Maka"
+    ]
+  ],
+  "checkver": {
+    "url": "https://api.github.com/repos/apache/maka/releases/latest",
+    "jsonpath": "$.tag_name",
+    "regex": "^v([\\d.]+)-incubating$"
+  },
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://gh-proxy.org/https://github.com/apache/maka/releases/download/v$version-incubating/Maka-$version-windows-x64.zip"
+      }
+    },
+    "hash": {
+      "url": "$baseurl/SHA256SUMS.txt"
+    }
+  }
+}

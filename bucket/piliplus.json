@@ -1,15 +1,34 @@
 {
-  "version": "2.2.2-pre",
+  "version": "2.2.2+5726",
   "description": "使用Flutter开发的BiliBili第三方客户端",
   "homepage": "https://github.com/bggRGjQaUbCoE/PiliPlus",
-  "license": "GPL-3.0-only",
+  "license": {
+    "identifier": "GPL-3.0 license",
+    "url": "https://github.com/bggRGjQaUbCoE/PiliPlus#GPL-3.0-1-ov-file"
+  },
   "architecture": {
     "64bit": {
-      "url": "https://gh-proxy.org/https://github.com/bggRGjQaUbCoE/PiliPlus/releases/download/2.2.2-pre/PiliPlus_windows_2.2.2%2B5717_x64_portable.zip",
-      "hash": "6c33e1e891896d2453e9c5256eac397c42670ee85c70bfbbfa6dbbd9f9232878"
+      "url": "https://gh-proxy.org/https://github.com/bggRGjQaUbCoE/PiliPlus/releases/download/2.2.2-pre2/PiliPlus_windows_2.2.2%2B5726_x64_setup.exe",
+      "hash": "fa51affa4fa11053ced122b98463125794792f6f0bc5e0bdc94575e498b36f07"
     }
   },
-  "extract_dir": "PiliPlus-Win",
+  "innosetup": true,
+  "installer": {
+    "script": [
+      "# handle runtime cache",
+      "Import-Module $(Join-Path $(Find-BucketDirectory -Root -Name spc) scripts/AppsUtils.psm1)",
+      "Mount-ExternalRuntimeData -Source \"$persist_dir\\appdata\" -Target \"$env:APPDATA\\com.example\"",
+      "Remove-Module -Name AppsUtils"
+    ]
+  },
+  "uninstaller": {
+    "script": [
+      "Import-Module $(Join-Path $(Find-BucketDirectory -Root -Name spc) scripts/AppsUtils.psm1)",
+      "Dismount-ExternalRuntimeData -Target \"$env:APPDATA\\com.example\"",
+      "Remove-Module -Name AppsUtils"
+    ]
+  },
+  "bin": "piliplus.exe",
   "shortcuts": [
     [
       "piliplus.exe",
@@ -17,13 +36,15 @@
     ]
   ],
   "checkver": {
-    "url": "https://api.github.com/repos/bggRGjQaUbCoE/PiliPlus/releases",
-    "regex": "download/([^/]+)/PiliPlus_windows_(?<a>[^_]+)_x64_portable\\.zip"
+    "github": "https://api.github.com/repos/bggRGjQaUbCoE/PiliPlus/releases",
+    "jp": "$[0].assets[*].browser_download_url",
+    "regex": "/releases/download/(?<tag>[^/]+)/PiliPlus_windows_([\\d.]+)%2B([\\d]+)_x64",
+    "replace": "${1}+${2}"
   },
   "autoupdate": {
     "architecture": {
       "64bit": {
-        "url": "https://gh-proxy.org/https://github.com/bggRGjQaUbCoE/PiliPlus/releases/download/$version/PiliPlus_windows_$matchA_x64_portable.zip"
+        "url": "https://gh-proxy.org/https://github.com/bggRGjQaUbCoE/PiliPlus/releases/download/$matchTag/PiliPlus_windows_$match1%2B$match2_x64_setup.exe"
       }
     }
   }
