@@ -1,0 +1,62 @@
+{
+  "version": "0.3.7",
+  "description": "Open-source Windows uninstaller: removes programs with their leftovers, shows why each leftover was found, and can restore whatever it deleted. Rust + Tauri.",
+  "homepage": "https://github.com/Buggo404/RID-Uninstaller",
+  "license": {
+    "identifier": "MIT license",
+    "url": "https://github.com/Buggo404/RID-Uninstaller#MIT-1-ov-file"
+  },
+  "architecture": {
+    "64bit": {
+      "url": "https://gh-proxy.org/https://github.com/Buggo404/RID-Uninstaller/releases/download/v0.3.7/RID-Uninstaller-0.3.7-setup.exe#/dl.7z",
+      "hash": "722530af2a607be975ad423b3dcb7b76f3f4c3a7167ebb1756b3ed9e4e637074"
+    }
+  },
+  "pre_install": "Remove-Item \"$dir\\`$*\", \"$dir\\uninst*\" -Force -Recurse",
+  "installer": {
+    "script": [
+      "# handle runtime cache",
+      "Import-Module $(Join-Path $(Find-BucketDirectory -Root -Name spc) scripts/AppsUtils.psm1)",
+      "Mount-ExternalRuntimeData -Source \"$persist_dir\\appdata\\com.rid.uninstaller\" -Target \"$env:LOCALAPPDATA\\com.rid.uninstaller\"",
+      "Mount-ExternalRuntimeData -Source \"$persist_dir\\appdata\\Rid Uninstaller\" -Target \"$env:LOCALAPPDATA\\Rid Uninstaller\"",
+      "Mount-ExternalRuntimeData -Source \"$persist_dir\\userdata\\Rid Uninstaller\" -Target \"$env:APPDATA\\Rid Uninstaller\"",
+      "Remove-Module -Name AppsUtils"
+    ]
+  },
+  "uninstaller": {
+    "script": [
+      "Import-Module $(Join-Path $(Find-BucketDirectory -Root -Name spc) scripts/AppsUtils.psm1)",
+      "Dismount-ExternalRuntimeData -Target \"$env:LOCALAPPDATA\\com.rid.uninstaller\"",
+      "Dismount-ExternalRuntimeData -Target \"$env:LOCALAPPDATA\\Rid Uninstaller\"",
+      "Dismount-ExternalRuntimeData -Target \"$env:APPDATA\\Rid Uninstaller\"",
+      "Remove-Module -Name AppsUtils"
+    ]
+  },
+  "bin": [
+    [
+      "Rid Uninstaller.exe",
+      "RidUninstaller"
+    ]
+  ],
+  "shortcuts": [
+    [
+      "Rid Uninstaller.exe",
+      "RidUninstaller"
+    ]
+  ],
+  "checkver": {
+    "github": "https://api.github.com/repos/Buggo404/RID-Uninstaller/releases",
+    "jp": "$[0].tag_name",
+    "regex": "v([\\d.]+)"
+  },
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://gh-proxy.org/https://github.com/Buggo404/RID-Uninstaller/releases/download/v$version/RID-Uninstaller-$version-setup.exe#/dl.7z"
+      }
+    },
+    "hash": {
+      "url": "$baseurl/SHA256SUMS.txt"
+    }
+  }
+}
