@@ -1,10 +1,10 @@
 {
-  "version": "9254-20261227",
+  "version": "9258-20261228",
   "description": "Nintendo Game Boy Advance emulator",
   "homepage": "https://mgba.io/",
   "license": {
-    "url": "https://github.com/mgba-emu/mgba/blob/master/LICENSE",
-    "identifier": "MPL-2.0"
+    "identifier": "MPL-2.0",
+    "url": "https://github.com/mgba-emu/mgba/blob/master/LICENSE"
   },
   "architecture": {
     "64bit": {
@@ -24,25 +24,26 @@
     "}",
     "if (!(Test-Path \"$persist_dir\\config.ini\")) {",
     "   New-Item \"$dir\\config.ini\" -Type File | Out-Null",
+    "   Set-Content \"$dir\\config.ini\" '[ports.qt]'",
+    "   Add-Content \"$dir\\config.ini\" 'savestatePath=savestate'",
+    "   Add-Content \"$dir\\config.ini\" 'patchPath=patch'",
+    "   Add-Content \"$dir\\config.ini\" 'screenshotPath=screenshot'",
+    "   Add-Content \"$dir\\config.ini\" 'cheatsPath=cheats'",
+    "   Add-Content \"$dir\\config.ini\" 'savegamePath=savegame'",
+    "   Add-Content \"$dir\\config.ini\" 'gba.bios=bios/gba_bios.bin'",
+    "   Add-Content \"$dir\\config.ini\" 'gb.bios=bios/gb_bios.bin'",
+    "   Add-Content \"$dir\\config.ini\" 'gbc.bios=bios/gbc_bios.bin'",
+    "   Add-Content \"$dir\\config.ini\" 'sgb.bios=bios/sgb_bios.bin'",
     "}"
-  ],
-  "bin": [
-    [
-      "mGBA.exe",
-      "mgba-dev"
-    ],
-    [
-      "mgba-sdl.exe",
-      "mgba-sdl-dev"
-    ]
   ],
   "shortcuts": [
     [
       "mGBA.exe",
-      "mGBA (dev)"
+      "Nintendo Gane Boy Advance [gba][mgba] (dev)"
     ]
   ],
   "persist": [
+    "bios",
     "cheats",
     "patch",
     "savegame",
