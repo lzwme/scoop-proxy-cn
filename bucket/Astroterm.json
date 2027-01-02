@@ -1,8 +1,11 @@
 {
   "version": "1.2.0",
-  "description": "A planetarium for terminal rendered in the command line",
+  "description": "A terminal-based star map written in C. Displays real-time positions of stars, planets, constellations, and more, rendered in ASCII.",
   "homepage": "https://github.com/da-luce/astroterm",
   "license": "MIT",
+  "suggest": {
+    "vcredist": "extras/vcredist2022"
+  },
   "architecture": {
     "64bit": {
       "url": "https://github.com/da-luce/astroterm/releases/download/v1.2.0/astroterm-win-x86_64.exe#/astroterm.exe",
@@ -12,6 +15,14 @@
   "bin": "astroterm.exe",
   "checkver": "github",
   "autoupdate": {
-    "url": "https://github.com/da-luce/astroterm/releases/download/v$version/astroterm-win-x86_64.exe#/astroterm.exe"
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/da-luce/astroterm/releases/download/v$version/astroterm-win-x86_64.exe#/astroterm.exe"
+      }
+    },
+    "hash": {
+      "url": "$url.sha256",
+      "regex": "$sha256"
+    }
   }
 }
